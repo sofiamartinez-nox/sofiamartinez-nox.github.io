@@ -1,0 +1,20 @@
+{
+  "slug": "nobara-project",
+  "title": "Nobara Kugisaki - Full Body Ilustration",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "cover": "Nobara_Cover.webp",
+  "date": "June 2024",
+  "summary": "Full body illustration of Nobara Kugisaki from Jujustsu Kaisen. Done as a personal ilustration! :)",
+  "software": ["Clip Studio Paint", "Adobe Photoshop"],
+  "hidden": true,
+  "images": [
+    {
+      "file": "Nobara_FullBody.webp",
+      "alt": "A full-body digital illustration of Nobara Kugisaki from Jujutsu Kaisen, depicted with a confident smirk holding three nails against her dark blue uniform against an orange and white abstract background.",
+      "caption": "Final capsule render",
+      "tags": ["anime", "fullbody", "character", "jujutsu kaisen", "nobara kugisaki"],
+      "fitMaxHeight": true
+    }
+  ]
+}
