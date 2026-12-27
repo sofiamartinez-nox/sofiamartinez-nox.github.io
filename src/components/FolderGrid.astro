@@ -1,46 +1,65 @@
 ---
+import type { ImageMetadata } from "astro";
+
 export interface GridCardItem {
     href: string;
     name: string;
     subtitle?: string;
-    image: string;
+    image: string | ImageMetadata;
     isPixelArt?: boolean;
+    hideLabel?: boolean;
 }
 
 interface Props {
     folders: GridCardItem[];
+    hideLabels?: boolean;
 }
 
-const { folders } = Astro.props;
+const { folders, hideLabels = true } = Astro.props;
+
+function getImageSrc(image: string | ImageMetadata): string {
+    return typeof image === "string" ? image : image.src;
+}
 ---
 
 <section class="folder-section">
     <div class="folder-grid">
-        {folders.map((item) => (
-            <a
-                href={item.href}
-                class:list={[
-                    "folder-card",
-                    { "folder-card--pixel": item.isPixelArt },
-                ]}
-            >
-                <div class="folder-card__frame">
-                    <img
-                        src={item.image}
-                        alt={item.name}
-                        loading="lazy"
-                        class:list={[
-                            "folder-card__image",
-                            { "pixel-art": item.isPixelArt },
-                        ]}
-                    />
-                </div>
-                <h2 class="folder-card__title">{item.name}</h2>
-                {item.subtitle && (
-                    <p class="folder-card__subtitle">{item.subtitle}</p>
-                )}
-            </a>
-        ))}
+        {folders.map((item) => {
+            const shouldHideLabel = hideLabels || Boolean(item.hideLabel);
+            const imgSrc = getImageSrc(item.image);
+
+            return (
+                <a
+                    href={item.href}
+                    aria-label={item.name}
+                    class:list={[
+                        "folder-card",
+                        { "folder-card--pixel": item.isPixelArt },
+                    ]}
+                >
+                    <div class="folder-card__frame">
+                        <img
+                            src={imgSrc}
+                            alt={item.name}
+                            loading="lazy"
+                            class:list={[
+                                "folder-card__image",
+                                { "pixel-art": item.isPixelArt },
+                            ]}
+                        />
+                    </div>
+
+                    {!shouldHideLabel && (
+                        <>
+                            <h2 class="folder-card__title">{item.name}</h2>
+                            {item.subtitle && (
+                                <p class="folder-card__subtitle">{item.subtitle}</p>
+                            )}
+                        </>
+                    )}
+                </a>
+            );
+        })}
     </div>
 </section>
 

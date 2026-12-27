@@ -24,8 +24,6 @@ const category = Astro.props.category ?? getCategory(Astro.params.category ?? ''
     <p>Select a folder</p>
   </section>
 
-<a href={withBase('/')} class="pill-btn">Back</a>
-
   {category && (
     <FolderGrid
       folders={category.folders.map((folder) => ({

@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 export interface FolderEntry {
   slug: string;
   name: string;
@@ -20,26 +22,47 @@ export interface ResourceItem {
   lang: 'ES' | 'EN';
 }
 
-export const ITCH_IO_URL = 'https://nightfishstudios.itch.io';
+export const ITCH_IO_URL = 'https://nox-pff.itch.io/';
 export const COVER_IMAGE = 'https://i.ibb.co/DfpdRNYB/Illustration.png';
 const PLACEHOLDER_FOLDER_IMG = 'https://i.ibb.co/gMCqPdcY/Art-Station-Logo.png';
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/*.{png,jpg,jpeg,webp,gif,PNG,JPG,JPEG,WEBP,GIF}',
+  { eager: true }
+);
+
+function resolveImage(nameOrUrl: string): string {
+  if (/^https?:\/\//.test(nameOrUrl)) return nameOrUrl;
+
+  const match = Object.entries(imageModules).find(([path]) => {
+    const fileName = path.split('/').pop() ?? '';
+    const baseName = fileName.replace(/\.[^.]+$/, '');
+    return fileName === nameOrUrl || baseName === nameOrUrl;
+  });
+
+  if (!match) {
+    console.warn(`[folders.ts] Image not found in src/assets: "${nameOrUrl}"`);
+    return nameOrUrl;
+  }
+
+  return match[1].default.src;
+}
 
 export const CATEGORIES: CategoryEntry[] = [
   {
     slug: 'illustration',
     name: 'Illustration',
-    image: PLACEHOLDER_FOLDER_IMG,
+    image: resolveImage('CategoryCover_Illustration'),
     folders: [
-      { slug: 'character', name: 'Character', image: PLACEHOLDER_FOLDER_IMG },
-      { slug: 'background', name: 'Background', image: PLACEHOLDER_FOLDER_IMG },
-      { slug: 'asset', name: 'Asset', image: PLACEHOLDER_FOLDER_IMG, isPixelArt: true },
-      { slug: 'key-art', name: 'Key Art', image: PLACEHOLDER_FOLDER_IMG },
+      { slug: 'character', name: 'Character', image: resolveImage('FolderCover_Character') },
+      { slug: 'background', name: 'Background', image: resolveImage('FolderCover_Background') },
+      { slug: 'asset', name: 'Asset', image: resolveImage('FolderCover_Item') },
+      { slug: 'key-art', name: 'Key Art', image: resolveImage('FolderCover_KeyArt') },
     ],
   },
   {
     slug: 'animation',
     name: 'Animation',
-    image: PLACEHOLDER_FOLDER_IMG,
+    image: resolveImage('CategoryCover_Animation'),
     folders: [
       { slug: 'hand-drawn', name: 'Hand-drawn', image: PLACEHOLDER_FOLDER_IMG, isPixelArt: true },
       { slug: 'by-bones', name: 'By bones', image: PLACEHOLDER_FOLDER_IMG },
@@ -48,7 +71,7 @@ export const CATEGORIES: CategoryEntry[] = [
   {
     slug: 'concept-art',
     name: 'Concept Art',
-    image: PLACEHOLDER_FOLDER_IMG,
+    image: resolveImage('CategoryCover_ConceptArt'),
     folders: [
       { slug: 'character', name: 'Character', image: PLACEHOLDER_FOLDER_IMG },
       { slug: 'background', name: 'Background', image: PLACEHOLDER_FOLDER_IMG },

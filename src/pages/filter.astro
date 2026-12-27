@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { withBase } from '../data/folders';
 import { PROJECTS } from '../data/projects';
 
 const allImages = PROJECTS.flatMap((project) =>
@@ -23,30 +24,48 @@ const allTags = Array.from(
     <section class="filter-page">
         <h1>Filter by Tag</h1>
 
-        <div class="mode-bar" role="group" aria-label="Result type">
-            <button
-                type="button"
-                class="pill-btn is-active"
-                data-mode="projects"
-            >
-                Only Projects
-            </button>
-            <button type="button" class="pill-btn" data-mode="images">
-                Only Images
-            </button>
-        </div>
+        <div class="controls-bar">
+            <div class="mode-bar" role="group" aria-label="Result type">
+                <button
+                    type="button"
+                    class="pill-btn is-active"
+                    data-mode="projects"
+                >
+                    Only Projects
+                </button>
+                <button type="button" class="pill-btn" data-mode="images">
+                    Only Images
+                </button>
+            </div>
 
-        <div class="tag-bar" id="tag-bar">
-            {allTags.map((tag) => (
+            <div class="filter-dropdown">
+                <span class="filter-dropdown__label">Filters:</span>
+                <details class="dropdown" id="tag-dropdown">
+                    <summary class="pill-btn dropdown__trigger">
+                        <span id="dropdown-summary">Select tags...</span>
+                    </summary>
+                    <div class="dropdown__menu" id="tag-bar">
+                        {allTags.map((tag) => (
+                            <label class="dropdown__option">
+                                <input
+                                    type="checkbox"
+                                    value={tag}
+                                    data-tag={tag}
+                                />
+                                <span>{tag}</span>
+                            </label>
+                        ))}
+                    </div>
+                </details>
                 <button
                     type="button"
                     class="pill-btn"
-                    data-tag={tag}
-                    aria-pressed="false"
+                    id="clear-tags"
+                    hidden
                 >
-                    {tag}
+                    Clear
                 </button>
-            ))}
+            </div>
         </div>
 
         <p id="filter-status"></p>
@@ -54,7 +73,7 @@ const allTags = Array.from(
         <div class="results-grid" data-results="projects">
             {PROJECTS.map((project) => (
                 <a
-                    href={`/projects/${project.slug}`}
+                    href={withBase(`/projects/${project.slug}`)}
                     class:list={[
                         "result-card",
                         { "result-card--pixel": project.isPixelArt },
@@ -81,7 +100,7 @@ const allTags = Array.from(
         <div class="results-grid" data-results="images" hidden>
             {allImages.map((img) => (
                 <a
-                    href={`/projects/${img.projectSlug}`}
+                    href={withBase(`/projects/${img.projectSlug}`)}
                     class:list={[
                         "result-card",
                         { "result-card--pixel": img.isPixelArt },
@@ -117,11 +136,16 @@ const allTags = Array.from(
             "tag-search",
         ) as HTMLInputElement | null;
         const status = document.getElementById("filter-status");
+        const dropdown = document.getElementById(
+            "tag-dropdown",
+        ) as HTMLDetailsElement | null;
+        const dropdownSummary = document.getElementById("dropdown-summary");
+        const clearBtn = document.getElementById("clear-tags");
         const modeButtons = Array.from(
             document.querySelectorAll<HTMLButtonElement>("[data-mode]"),
         );
-        const tagButtons = Array.from(
-            document.querySelectorAll<HTMLButtonElement>("#tag-bar [data-tag]"),
+        const tagCheckboxes = Array.from(
+            document.querySelectorAll<HTMLInputElement>("#tag-bar [data-tag]"),
         );
         const grids = Array.from(
             document.querySelectorAll<HTMLElement>("[data-results]"),
@@ -177,11 +201,20 @@ const allTags = Array.from(
                         : `${visibleCount} ${label} total`;
             }
 
-            for (const btn of tagButtons) {
-                const tag = (btn.dataset.tag ?? "").toLowerCase();
-                const selected = activeTags.includes(tag);
-                btn.classList.toggle("is-active", selected);
-                btn.setAttribute("aria-pressed", String(selected));
+            for (const cb of tagCheckboxes) {
+                const tag = (cb.dataset.tag ?? "").toLowerCase();
+                cb.checked = activeTags.includes(tag);
+            }
+
+            if (dropdownSummary) {
+                dropdownSummary.textContent =
+                    activeTags.length > 0
+                        ? `${activeTags.length} selected (${activeTags.join(", ")})`
+                        : "Select tags...";
+            }
+
+            if (clearBtn) {
+                clearBtn.hidden = activeTags.length === 0;
             }
         };
 
@@ -193,16 +226,29 @@ const allTags = Array.from(
             });
         }
 
-        for (const btn of tagButtons) {
-            btn.addEventListener("click", () => {
-                const tag = (btn.dataset.tag ?? "").toLowerCase();
-                activeTags = activeTags.includes(tag)
-                    ? activeTags.filter((t) => t !== tag)
-                    : [...activeTags, tag];
+        for (const cb of tagCheckboxes) {
+            cb.addEventListener("change", () => {
+                const tag = (cb.dataset.tag ?? "").toLowerCase();
+                activeTags = cb.checked
+                    ? Array.from(new Set([...activeTags, tag]))
+                    : activeTags.filter((t) => t !== tag);
                 syncUrl();
                 render();
             });
         }
+
+        clearBtn?.addEventListener("click", () => {
+            activeTags = [];
+            syncUrl();
+            render();
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (event) => {
+            if (dropdown?.open && !dropdown.contains(event.target as Node)) {
+                dropdown.open = false;
+            }
+        });
 
         if (searchInput && rawTags) searchInput.value = rawTags;
         render();
@@ -222,12 +268,100 @@ const allTags = Array.from(
         text-transform: uppercase;
     }
 
-    .mode-bar,
-    .tag-bar {
+    .controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .mode-bar {
         display: flex;
         flex-wrap: wrap;
         gap: 0.55rem;
-        margin-bottom: 1rem;
+    }
+
+    .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-dropdown__label {
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown__trigger {
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 280px;
+    }
+
+    .dropdown__trigger::-webkit-details-marker {
+        display: none;
+    }
+
+    .dropdown__trigger::after {
+        content: "▾";
+        font-size: 0.85em;
+    }
+
+    .dropdown[open] .dropdown__trigger::after {
+        content: "▴";
+    }
+
+    #dropdown-summary {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dropdown__menu {
+        position: absolute;
+        top: calc(100% + 0.45rem);
+        left: 0;
+        z-index: 20;
+        min-width: 220px;
+        max-height: 280px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.6rem;
+        background-color: var(--color-bg);
+        border: 1.5px solid var(--color-surface);
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .dropdown__option {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.4rem 0.55rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.92rem;
+    }
+
+    .dropdown__option:hover {
+        background-color: var(--color-surface);
+    }
+
+    .dropdown__option input[type="checkbox"] {
+        accent-color: var(--color-accent);
+        cursor: pointer;
     }
 
     .results-grid {
@@ -235,6 +369,11 @@ const allTags = Array.from(
         grid-template-columns: 1fr;
         gap: 2rem 1.5rem;
         margin-top: 1.25rem;
+    }
+
+    /* Fix: CSS display:grid was overriding the HTML [hidden] attribute */
+    .results-grid[hidden] {
+        display: none;
     }
 
     @media (min-width: 640px) {

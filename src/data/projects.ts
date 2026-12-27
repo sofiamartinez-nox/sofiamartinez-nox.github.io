@@ -19,6 +19,7 @@ interface ProjectManifest {
   summary?: string;
   software?: string[];
   isPixelArt?: boolean;
+  hidden?: boolean;
   images: ManifestImage[];
 }
 
@@ -41,39 +42,43 @@ function resolveProjectImage(projectSlug: string, file: string): string {
   return mod.default.src;
 }
 
-export const PROJECTS = Object.entries(manifestModules).map(([path, manifest]) => {
-  const folderSlugFromPath = path.split('/').at(-2)!;
-  const slug = (manifest.slug || folderSlugFromPath).trim();
-  const categorySlug = manifest.categorySlug.trim().toLowerCase();
-  const folderSlug = manifest.folderSlug.trim().toLowerCase();
+export const PROJECTS = Object.entries(manifestModules)
+  .filter(([, manifest]) => !manifest.hidden)
+  .map(([path, manifest]) => {
+    const folderSlugFromPath = path.split('/').at(-2)!;
+    const slug = (manifest.slug || folderSlugFromPath).trim();
+    const categorySlug = manifest.categorySlug.trim().toLowerCase();
+    const folderSlug = manifest.folderSlug.trim().toLowerCase();
 
-  const images = manifest.images.map((img, index) => ({
-    id: `${slug}-${index + 1}`,
-    src: resolveProjectImage(folderSlugFromPath, img.file),
-    alt: img.alt,
-    caption: img.caption,
-    isPixelArt: img.isPixelArt ?? manifest.isPixelArt,
-    fitMaxHeight: Boolean(img.fitMaxHeight),
-    tags: Array.from(new Set((img.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean))),
-  }));
+    const images = manifest.images.map((img, index) => ({
+      id: `${slug}-${index + 1}`,
+      src: resolveProjectImage(folderSlugFromPath, img.file),
+      alt: img.alt,
+      caption: img.caption,
+      isPixelArt: img.isPixelArt ?? manifest.isPixelArt,
+      fitMaxHeight: Boolean(img.fitMaxHeight),
+      tags: Array.from(
+        new Set((img.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean))
+      ),
+    }));
 
-  // Project tags = unique union of all image tags
-  const derivedTags = Array.from(new Set(images.flatMap((img) => img.tags))).sort();
+    // Project tags = unique union of all image tags
+    const derivedTags = Array.from(new Set(images.flatMap((img) => img.tags))).sort();
 
-  return {
-    slug,
-    title: manifest.title,
-    categorySlug,
-    folderSlug,
-    coverImage: resolveProjectImage(folderSlugFromPath, manifest.cover),
-    date: manifest.date ?? '',
-    summary: manifest.summary ?? '',
-    software: manifest.software ?? [],
-    isPixelArt: manifest.isPixelArt,
-    tags: derivedTags,
-    images,
-  };
-});
+    return {
+      slug,
+      title: manifest.title,
+      categorySlug,
+      folderSlug,
+      coverImage: resolveProjectImage(folderSlugFromPath, manifest.cover),
+      date: manifest.date ?? '',
+      summary: manifest.summary ?? '',
+      software: manifest.software ?? [],
+      isPixelArt: manifest.isPixelArt,
+      tags: derivedTags,
+      images,
+    };
+  });
 
 export type ProjectEntry = (typeof PROJECTS)[number];
 
