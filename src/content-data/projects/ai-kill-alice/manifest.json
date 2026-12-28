@@ -6,19 +6,30 @@
   "cover": "cover.png",
   "date": "December 2026",
   "summary": "Steam capsule illustration and custom logo kit.",
-  "software": ["Clip Studio Paint", "Adobe Photoshop"],
+  "software": [
+    "Clip Studio Paint",
+    "Adobe Photoshop"
+  ],
   "images": [
     {
       "file": "01-capsule.png",
       "alt": "Steam capsule key art composition.",
       "caption": "Final capsule render",
-      "tags": ["steam", "capsule", "key-art", "final"]
+      "tags": [
+        "capsule",
+        "final",
+        "key-art",
+        "steam"
+      ]
     },
     {
       "file": "02-logo-kit.png",
       "alt": "Custom title logo variations.",
       "caption": "Logo lockup sheet",
-      "tags": ["steam", "typography"],
+      "tags": [
+        "steam",
+        "typography"
+      ],
       "fitMaxHeight": true
     }
   ]

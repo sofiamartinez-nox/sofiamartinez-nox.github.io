@@ -1,0 +1,58 @@
+{
+  "slug": "sailor-moon-tarot",
+  "title": "Sailor Moon - Tarot Deck Illustrations",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "sailormoontarot_cover.webp",
+  "date": "June 2022",
+  "summary": "An illustration I dID for the Silver Millennium: A Sailor Moon Tarot Deck.\nYou can see more about the project here: https://x.com/SilverMoonCards :)",
+  "software": [
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "saliormoon_cleancardillustration.webp",
+      "alt": "An anime-style female figure floats peacefully in deep space against a background of stars and a purple nebula, with bright blue light rays streaming past her. She has long silver hair, wears a dark two-piece outfit with matching thigh-high boots and gloves, and her body is outlined by a soft glowing purple aura.",
+      "tags": [
+        "anime",
+        "card-illustration",
+        "fanzine",
+        "fullbody",
+        "girl",
+        "grey-hair",
+        "leather-outift",
+        "sailor-moon",
+        "sailor-star-healer",
+        "space",
+        "stars",
+        "tarot"
+      ],
+      "caption": "My original illustration"
+    },
+    {
+      "file": "saliormoon_cardillustration.webp",
+      "alt": "An anime-style digital illustration framed as a tarot card features Sailor Star Healer from Sailor Moon seated in a cosmic void against a dark purple, star-filled background. She has grey hair, is shown in profile with her head tilted back, and wears a dark outfit accented with gold and purple glowing outlines.",
+      "tags": [
+        "anime",
+        "card-illustration",
+        "fanzine",
+        "fullbody",
+        "girl",
+        "grey-hair",
+        "leather-outift",
+        "sailor-moon",
+        "sailor-star-healer",
+        "space",
+        "stars",
+        "tarot"
+      ],
+      "caption": "Final version with the card frame"
+    }
+  ]
+}

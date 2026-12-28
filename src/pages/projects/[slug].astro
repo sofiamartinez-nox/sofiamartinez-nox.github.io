@@ -15,7 +15,18 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const backHref = withBase(`/categories/${project.categorySlug}/${project.folderSlug}`);
+const requestedCat = Astro.url.searchParams.get('fromCat');
+const requestedFolder = Astro.url.searchParams.get('fromFolder');
+const matchesPlacement = requestedCat && requestedFolder
+  && project.placements?.some(
+    (pl) => pl.categorySlug === requestedCat && pl.folderSlug === requestedFolder
+  );
+const backHref = withBase(
+  matchesPlacement
+    ? `/categories/${requestedCat}/${requestedFolder}`
+    : `/categories/${project.categorySlug}/${project.folderSlug}`
+);
+
 ---
 
 <Layout title={`${project.title} — Nox Studio`}>

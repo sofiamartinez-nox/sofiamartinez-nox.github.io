@@ -3,23 +3,34 @@
   "title": "Template Project - Project Type",
   "categorySlug": "illustration",
   "folderSlug": "character",
-  "cover": "PlaceholderImage.webp",
+  "cover": "placeholderimage.webp",
   "date": "Month YYYY",
   "summary": "Steam capsule illustration and custom logo kit.",
-  "software": ["Clip Studio Paint", "Adobe Photoshop"],
+  "software": [
+    "Clip Studio Paint",
+    "Adobe Photoshop"
+  ],
   "hidden": true,
   "images": [
     {
       "file": "PlaceholderImage.webp",
       "alt": "Steam capsule key art composition.",
       "caption": "Final capsule render",
-      "tags": ["steam", "capsule", "key-art", "final"]
+      "tags": [
+        "capsule",
+        "final",
+        "key-art",
+        "steam"
+      ]
     },
     {
       "file": "PlaceholderImage.webp",
       "alt": "Custom title logo variations.",
       "caption": "Logo lockup sheet",
-      "tags": ["steam", "typography"],
+      "tags": [
+        "steam",
+        "typography"
+      ],
       "fitMaxHeight": true
     }
   ]

@@ -8,6 +8,10 @@ interface ManifestImage {
   isPixelArt?: boolean;
   fitMaxHeight?: boolean;
 }
+interface ProjectPlacement {
+  categorySlug: string;
+  folderSlug: string;
+}
 
 interface ProjectManifest {
   slug: string;
@@ -21,6 +25,7 @@ interface ProjectManifest {
   isPixelArt?: boolean;
   hidden?: boolean;
   images: ManifestImage[];
+  placements?: ProjectPlacement[];
 }
 
 const manifestModules = import.meta.glob<ProjectManifest>(
@@ -64,12 +69,20 @@ export const PROJECTS = Object.entries(manifestModules)
 
     // Project tags = unique union of all image tags
     const derivedTags = Array.from(new Set(images.flatMap((img) => img.tags))).sort();
+    const placements: ProjectPlacement[] =
+      Array.isArray(manifest.placements) && manifest.placements.length > 0
+        ? manifest.placements.map((pl) => ({
+            categorySlug: pl.categorySlug.trim().toLowerCase(),
+            folderSlug: pl.folderSlug.trim().toLowerCase(),
+          }))
+        : [{ categorySlug, folderSlug }];
 
     return {
       slug,
       title: manifest.title,
-      categorySlug,
-      folderSlug,
+      categorySlug: placements[0].categorySlug,
+      folderSlug: placements[0].folderSlug,
+      placements,
       coverImage: resolveProjectImage(folderSlugFromPath, manifest.cover),
       date: manifest.date ?? '',
       summary: manifest.summary ?? '',
@@ -86,7 +99,12 @@ export function getProjectsInFolder(categorySlug: string, folderSlug: string) {
   const targetCat = categorySlug.trim().toLowerCase();
   const targetFolder = folderSlug.trim().toLowerCase();
 
-  return PROJECTS.filter(
-    (p) => p.categorySlug === targetCat && p.folderSlug === targetFolder
-  );
+  return PROJECTS.filter((p) => {
+    const list = p.placements?.length
+      ? p.placements
+      : [{ categorySlug: p.categorySlug, folderSlug: p.folderSlug }];
+    return list.some(
+      (pl) => pl.categorySlug === targetCat && pl.folderSlug === targetFolder
+    );
+  });
 }
