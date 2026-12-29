@@ -139,3 +139,17 @@ img {
     width: 100%;
     text-align: center;
   }
+
+  .image-modal__desc p {
+      margin: 0 0 0.7rem;
+  }
+
+  .image-modal__desc p:last-child {
+      margin-bottom: 0;
+  }
+
+  .image-modal__desc a {
+      color: var(--color-accent, #FF932D);
+      text-decoration: underline;
+      font-weight: 600;
+  }

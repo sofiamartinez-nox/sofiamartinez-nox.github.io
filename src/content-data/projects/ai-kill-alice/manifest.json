@@ -1,36 +1,89 @@
 {
   "slug": "ai-kill-alice",
-  "title": "AI Kill Alice",
-  "categorySlug": "illustration",
-  "folderSlug": "key-art",
-  "cover": "cover.png",
+  "title": "AI Kill Alice - Capsule + Logo",
+  "categorySlug": "graphic-design",
+  "folderSlug": "logo-design",
+  "cover": "aikillalice_cover.webp",
   "date": "December 2026",
-  "summary": "Steam capsule illustration and custom logo kit.",
+  "summary": "Steam capsule illustration and custom logo kit for AI Kill Alice.\nPlease go and support the game [here](https://store.steampowered.com/app/3236050/AI_Kill_Alice/)\n\nThe biggest challenge for this piece was making the capsule stand out with such a simple design of the focus character. I decided to use of the lighting from below to give the AI a more menacing look without changing its expression and have it have \"feelings\".\n\nThank you Adrian for commissioning me the key art and logo for this! <3",
   "software": [
     "Clip Studio Paint",
-    "Adobe Photoshop"
+    "Adobe Photoshop",
+    "Adobe Illustrator"
   ],
   "images": [
     {
-      "file": "01-capsule.png",
-      "alt": "Steam capsule key art composition.",
-      "caption": "Final capsule render",
+      "file": "steamassets_templatemain-capsule_library-header-capsule.png",
+      "alt": "A Steam-style thumbnail features large red and white text reading \"AI KILL ALICE\" on the left. In the background, multiple monitor screens display a blonde-haired woman with blue headphones, and on the right side, a glowing blue robotic face is suspended inside a translucent cylinder with circular holographic displays.",
       "tags": [
         "capsule",
-        "final",
+        "character",
+        "glass",
+        "head",
         "key-art",
+        "logo-design",
+        "rendered",
+        "robot",
         "steam"
-      ]
+      ],
+      "caption": "Steam Capsule art",
+      "fullWidth": true
     },
     {
-      "file": "02-logo-kit.png",
-      "alt": "Custom title logo variations.",
-      "caption": "Logo lockup sheet",
+      "file": "steamassets_templatevertical-capsule.png",
+      "alt": "Close-up promotional artwork for 'AI Kill Alice' featuring a glowing blue cybernetic face inside a transparent glass cylinder. Bold red and white typography reads 'AI KILL ALICE' across the center, with blurred character screens visible in the background.",
       "tags": [
-        "steam",
-        "typography"
+        "capsule",
+        "character",
+        "glass",
+        "head",
+        "key-art",
+        "logo-design",
+        "rendered",
+        "robot",
+        "steam"
       ],
-      "fitMaxHeight": true
+      "caption": "Vertical Capsule version"
+    },
+    {
+      "file": "steamsizes.png",
+      "alt": "A promotional layout displaying various promotional image sizes and assets for a game titled 'AI KILL ALICE', featuring a blue-toned futuristic setting with a glowing blue robotic face and glowing red and white lettering.",
+      "tags": [
+        "capsule",
+        "key-art",
+        "steam"
+      ],
+      "caption": "All Steam sizes variations"
+    },
+    {
+      "file": "steamlibrary_mockup.png",
+      "alt": "A screenshot of the Steam desktop app displaying the store and community page for the game \"AI KILL ALICE,\" with a blue \"INSTALL\" button and an activity feed showing patch notes. A sidebar on the right shows search results for \"game\" including various titles.",
+      "tags": [
+        "capsule",
+        "key-art",
+        "steam"
+      ],
+      "caption": "Steam mockups"
+    },
+    {
+      "file": "layoutnlightingexploration.png",
+      "alt": "A three-panel storyboard in black and white featuring a robotic AI head and a human character in a futuristic setting, with handwritten notes reading \"AI: KILL ALICE\" and \"UI GRAPHICS\" across the frames.",
+      "tags": [
+        "capsule",
+        "process",
+        "sketch"
+      ],
+      "caption": "some other layouts that we explored before locking in on the final one :)"
+    }
+  ],
+  "placements": [
+    {
+      "categorySlug": "graphic-design",
+      "folderSlug": "logo-design"
+    },
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "key-art"
     }
   ]
 }

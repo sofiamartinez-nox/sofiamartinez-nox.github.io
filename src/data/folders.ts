@@ -77,6 +77,15 @@ export const CATEGORIES: CategoryEntry[] = [
       { slug: 'background', name: 'Background', image: PLACEHOLDER_FOLDER_IMG },
     ],
   },
+  {
+    slug: 'graphic-design',
+    name: 'Graphic Design',
+    image: PLACEHOLDER_FOLDER_IMG,
+    folders: [
+      { slug: 'logo-design', name: 'Logo Design', image: PLACEHOLDER_FOLDER_IMG },
+      { slug: 'general', name: 'General', image: PLACEHOLDER_FOLDER_IMG },
+    ],
+  },
 ];
 
 export const RESOURCES: ResourceItem[] = [

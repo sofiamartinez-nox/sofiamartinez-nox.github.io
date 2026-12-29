@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Local Portfolio Studio</title>
+  <link rel="stylesheet" href="/ui/studio.css" />
+</head>
+<body>
+  <aside>
+    <button id="new-proj-btn" style="width:100%; margin-bottom:12px;">+ New Project</button>
+    <h3 style="margin-top:0">Projects</h3>
+    <div id="project-list"></div>
+  </aside>
+  <main>
+    <div class="toolbar" id="top-toolbar">
+      <button id="save-btn">Save All Manifests</button>
+      <span id="status" class="muted"></span>
+    </div>
+
+    <div id="edit-screen">
+      <div class="warnings" id="warnings-box" hidden>
+        <strong>Near-match tag warnings:</strong>
+        <ul id="warnings-list" style="margin:6px 0 0"></ul>
+      </div>
+
+      <div class="toolbar" style="background:#221e26;padding:12px;border-radius:8px;">
+        <strong>Bulk edit selected images:</strong>
+        <input id="bulk-input" type="text" list="all-tags-list" placeholder="tag name" style="width:auto;" />
+        <button class="secondary" id="bulk-add">Add to selected</button>
+        <button class="secondary" id="bulk-remove">Remove from selected</button>
+        <button class="secondary" id="select-all">Toggle select all</button>
+      </div>
+
+      <datalist id="all-tags-list"></datalist>
+      <datalist id="all-software-list"></datalist>
+      <div id="editor"></div>
+    </div>
+
+    <div class="panel" id="new-project-screen" hidden>
+      <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+        <h2 style="margin:0;">Create New Project</h2>
+        <button type="button" class="secondary" id="np-cancel-btn">Back to Projects</button>
+      </div>
+      <div class="grid-2">
+        <label class="field">Title <input id="np-title" type="text" placeholder="My Cool Artwork" /></label>
+        <label class="field">Slug (folder name) <input id="np-slug" type="text" placeholder="my-cool-artwork" /></label>
+
+        <div class="field">
+          <span>Category</span>
+          <select id="np-category"></select>
+          <div class="inline-create">
+            <input id="np-cat-new" type="text" placeholder="Or create new category..." />
+            <button type="button" class="secondary" id="np-cat-create">Create &amp; Use</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Folder</span>
+          <select id="np-folder"></select>
+          <div class="inline-create">
+            <input id="np-folder-new" type="text" placeholder="Or create new folder..." />
+            <button type="button" class="secondary" id="np-folder-create">Create &amp; Use</button>
+          </div>
+        </div>
+
+        <label class="field">Date <input id="np-date" type="text" placeholder="December 2026" /></label>
+        <div class="field">
+          <span>Software</span>
+          <div class="inline-create" style="margin-top:0;">
+            <select id="np-software-select"></select>
+            <button type="button" class="secondary" id="np-software-add-select">Add</button>
+          </div>
+          <div class="inline-create">
+            <input id="np-software-new" type="text" list="all-software-list" placeholder="Or create new software..." />
+            <button type="button" class="secondary" id="np-software-add-new">Create &amp; Add</button>
+          </div>
+          <div class="tags" id="np-software-pills"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <button type="button" class="secondary" id="np-placement-add">+ Add Category/Folder</button>
+      </div>
+      <div class="tags" id="np-placement-pills"></div>
+
+      <div class="cover-box">
+        <div class="cover-preview" id="np-cover-preview">
+          <span class="muted">No cover yet</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label class="field">Cover source <select id="np-cover-select"></select></label>
+          <label class="secondary" style="padding:6px 12px; border-radius:999px; cursor:pointer; background:#2d2732; border:1px solid #4a4152; align-self:flex-start;">
+            Upload Separate Cover <input id="np-cover-file" type="file" accept="image/*" style="display:none;" />
+          </label>
+          <span class="muted">Separate covers save in the project folder and set <code>cover</code> without adding to <code>images[]</code>.</span>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px;">
+        <span>Description (Markdown)</span>
+        <div id="np-md-mount"></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <label><input id="np-pixel" type="checkbox" /> Pixel Art</label>
+        <label><input id="np-hidden" type="checkbox" checked /> Hidden (draft)</label>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="field">Images <input id="np-files" type="file" multiple accept="image/*" /></label>
+      </div>
+      <div id="np-staged" style="margin-top:12px;"></div>
+      <div class="row" style="margin-top:12px;">
+        <button id="np-create-btn">Create Project</button>
+        <button type="button" class="secondary" id="np-cancel-btn-bottom">Cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/ui/app.mjs"></script>
+</body>
+</html>

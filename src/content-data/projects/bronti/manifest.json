@@ -1,0 +1,138 @@
+{
+  "slug": "bronti",
+  "title": "Bronti - Pixel Art Illustrations",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "bronti_backilust_3.png",
+  "date": "October 2024",
+  "summary": "Set of pixel art illustrations done for a client. The client's loved one's birthday was coming up and these illustrations feature their childhood dinosaur plushie <3\n\nSome of these were printed in apparel, and others used a sticker. It was such a fun and wholesome project, I'll always be grateful for having the opportunity to work on these",
+  "software": [
+    "Aseprite"
+  ],
+  "isPixelArt": true,
+  "images": [
+    {
+      "file": "bronti_backilust_1.png",
+      "alt": "Bronti exploreing a retro pixel art platformer level",
+      "tags": [
+        "16-bit",
+        "8-bit",
+        "animal",
+        "arena",
+        "athlete",
+        "balancing",
+        "ball",
+        "cartoon",
+        "character",
+        "cheerful",
+        "clouds",
+        "colorful",
+        "competition",
+        "day",
+        "dinosaur",
+        "fantasy",
+        "field",
+        "football",
+        "fun",
+        "game",
+        "gaming",
+        "grass",
+        "green",
+        "jersey",
+        "mascot",
+        "match",
+        "nature",
+        "nostalgic",
+        "outdoor",
+        "outside",
+        "pixel-art",
+        "playful",
+        "playing",
+        "plushie",
+        "reptile",
+        "retro",
+        "skill",
+        "sky",
+        "soccer",
+        "soccer-ball",
+        "sport",
+        "stadium",
+        "sun",
+        "tail",
+        "tournament",
+        "training",
+        "videogame"
+      ],
+      "caption": "Dinosaur stands on a brick platform in a retro pixel art platformer level with question blocks, a coin, mushroom enemy, bushes, and grassy ground. Colorful game illustration evokes classic arcade play and nostalgia."
+    },
+    {
+      "file": "bronti_backilust_2.png",
+      "alt": "Bronti_BackIlust_2.png",
+      "tags": []
+    },
+    {
+      "file": "bronti_backilust_3.png",
+      "alt": "Bronti_BackIlust_3.png",
+      "tags": []
+    },
+    {
+      "file": "bronti_frontilust_1-export.png",
+      "alt": "Bronti_FrontIlust_1-export.png",
+      "tags": [],
+      "fullWidth": true
+    },
+    {
+      "file": "bronti_frontilust_2-export.png",
+      "alt": "Bronti_FrontIlust_2-export.png",
+      "tags": []
+    },
+    {
+      "file": "bronti_frontilust_3.png",
+      "alt": "Werder Bremen football club crest displayed as a green and white logo in pixel art style. The digital emblem represents German football and sports branding on a clean white background.",
+      "tags": [
+        "badge",
+        "branding",
+        "bremen",
+        "club",
+        "club-logo",
+        "crest",
+        "emblem",
+        "football",
+        "football-club",
+        "german-football",
+        "german-soccer",
+        "germany",
+        "graphic",
+        "green",
+        "grid",
+        "icon",
+        "identity",
+        "isolated",
+        "logo",
+        "mark",
+        "pixel",
+        "pixel-art",
+        "pixelated",
+        "retro",
+        "soccer",
+        "soccer-club",
+        "sport",
+        "sports-logo",
+        "style",
+        "symbol",
+        "team",
+        "team-badge",
+        "team-emblem",
+        "werder-bremen",
+        "white"
+      ],
+      "caption": "Werder Bremen football club crest in pixel art style"
+    }
+  ]
+}

@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "tags": "node tools/tag-editor.mjs"
+    "tags": "node tools/tag-editor.mjs",
+    "both": "npx concurrently -n astro,tags -c orange,cyan \"npm run dev\" \"npm run tags\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

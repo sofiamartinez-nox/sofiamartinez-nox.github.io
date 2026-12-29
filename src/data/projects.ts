@@ -7,6 +7,7 @@ interface ManifestImage {
   tags?: string[];
   isPixelArt?: boolean;
   fitMaxHeight?: boolean;
+  fullWidth?: boolean;
 }
 interface ProjectPlacement {
   categorySlug: string;
@@ -56,16 +57,17 @@ export const PROJECTS = Object.entries(manifestModules)
     const folderSlug = manifest.folderSlug.trim().toLowerCase();
 
     const images = manifest.images.map((img, index) => ({
-      id: `${slug}-${index + 1}`,
-      src: resolveProjectImage(folderSlugFromPath, img.file),
-      alt: img.alt,
-      caption: img.caption,
-      isPixelArt: img.isPixelArt ?? manifest.isPixelArt,
-      fitMaxHeight: Boolean(img.fitMaxHeight),
-      tags: Array.from(
-        new Set((img.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean))
-      ),
-    }));
+          id: `${slug}-${index + 1}`,
+          src: resolveProjectImage(folderSlugFromPath, img.file),
+          alt: img.alt,
+          caption: img.caption,
+          isPixelArt: img.isPixelArt ?? manifest.isPixelArt,
+          fitMaxHeight: Boolean(img.fitMaxHeight),
+          fullWidth: Boolean(img.fullWidth),
+          tags: Array.from(
+            new Set((img.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean))
+          ),
+        }));
 
     // Project tags = unique union of all image tags
     const derivedTags = Array.from(new Set(images.flatMap((img) => img.tags))).sort();
