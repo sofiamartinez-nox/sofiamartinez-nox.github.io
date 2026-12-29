@@ -11,13 +11,15 @@ let npSeparateCover = null;
 let npSelectedCover = '';
 const selectedKeys = new Set();
 
+
+
 const IGNORED_PAIRS_KEY = 'nox_ignored_tag_pairs';
-const ignoredPairs = new Set(
-  JSON.parse(localStorage.getItem(IGNORED_PAIRS_KEY) || '[]')
-);
+const ignoredPairs = new Set();
 
 function pairKey(a, b) {
-  return [a, b].sort().join('||');
+  const x = normalizeTag(a);
+  const y = normalizeTag(b);
+  return [x, y].sort().join('||');
 }
 
 function saveIgnoredPairs() {
@@ -234,10 +236,24 @@ function renderWarnings() {
     keepBtn.type = 'button';
     keepBtn.className = 'secondary';
     keepBtn.textContent = 'Keep both';
-    keepBtn.onclick = () => {
-      ignoredPairs.add(pairKey(a, b));
-      saveIgnoredPairs();
+    keepBtn.onclick = async () => {
+      const key = pairKey(a, b);
+      ignoredPairs.add(key);
       renderWarnings();
+
+      const pairs = Array.from(ignoredPairs)
+        .map((k) => k.split('||'))
+        .filter(([x, y]) => x && y);
+
+      const res = await fetch('/api/ignored-tag-pairs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pairs }),
+      });
+
+      if (!res.ok) {
+        document.getElementById('status').textContent = 'Failed to save ignored tag pair.';
+      }
     };
 
     actions.append(mergeToA, mergeToB, keepBtn);
@@ -1039,12 +1055,33 @@ document.getElementById('save-btn').onclick = async () => {
 };
 
 (async () => {
-  const [taxRes, projRes] = await Promise.all([
-    fetch('/api/taxonomy'),
-    fetch('/api/projects'),
-  ]);
-  taxonomy = await taxRes.json();
-  projects = await projRes.json();
-  activeSlug = projects[0]?.dirSlug ?? null;
-  renderAll();
+  try {
+    const [taxRes, projRes, ignoredRes] = await Promise.all([
+      fetch('/api/taxonomy'),
+      fetch('/api/projects'),
+      fetch('/api/ignored-tag-pairs'),
+    ]);
+
+    taxonomy = taxRes.ok ? await taxRes.json() : [];
+    projects = projRes.ok ? await projRes.json() : [];
+
+    ignoredPairs.clear();
+    if (ignoredRes.ok) {
+      const savedPairs = await ignoredRes.json();
+      if (Array.isArray(savedPairs)) {
+        for (const pair of savedPairs) {
+          if (Array.isArray(pair) && pair.length === 2) {
+            const key = pairKey(pair[0], pair[1]);
+            if (key !== '||') ignoredPairs.add(key);
+          }
+        }
+      }
+    }
+
+    activeSlug = projects[0]?.dirSlug ?? null;
+    renderAll();
+  } catch (err) {
+    console.error('Studio init failed:', err);
+    document.getElementById('status').textContent = 'Failed to load studio data.';
+  }
 })();

@@ -3,7 +3,7 @@
   "title": "Nobara Kugisaki - Full Body Ilustration",
   "categorySlug": "illustration",
   "folderSlug": "character",
-  "cover": "Nobara_Cover.webp",
+  "cover": "nobara_cover.webp",
   "date": "June 2024",
   "summary": "Full body illustration of Nobara Kugisaki from Jujustsu Kaisen. Done as a personal ilustration! :)",
   "software": [
@@ -23,6 +23,12 @@
         "orange"
       ],
       "fitMaxHeight": true
+    }
+  ],
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
     }
   ]
 }

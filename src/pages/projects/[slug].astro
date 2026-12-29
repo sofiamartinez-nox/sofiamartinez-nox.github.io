@@ -18,8 +18,10 @@ interface Props {
 const { project } = Astro.props;
 const requestedCat = Astro.url.searchParams.get('fromCat');
 const requestedFolder = Astro.url.searchParams.get('fromFolder');
-const matchesPlacement = requestedCat && requestedFolder
-  && project.placements?.some(
+const matchesPlacement =
+  requestedCat &&
+  requestedFolder &&
+  project.placements?.some(
     (pl) => pl.categorySlug === requestedCat && pl.folderSlug === requestedFolder
   );
 const backHref = withBase(
@@ -27,32 +29,32 @@ const backHref = withBase(
     ? `/categories/${requestedCat}/${requestedFolder}`
     : `/categories/${project.categorySlug}/${project.folderSlug}`
 );
-
+const contactHref = withBase('/contact');
+const pathLabel = `${project.categorySlug} / ${project.folderSlug} / ${project.title}`;
 ---
 
 <Layout title={`${project.title} — Nox Studio`}>
   <article class="project-layout">
-    <!-- Mobile-only top title -->
+    <!-- Mobile-only top header -->
     <header class="mobile-title">
-      <a href={backHref} class="pill-btn">
-        Back to folder
-      </a>
+      <p class="info-path">{pathLabel}</p>
+      {project.date && <p class="info-date">{project.date}</p>}
       <h1 class="text-title">{project.title}</h1>
     </header>
 
-    <!-- Left (~70%): Vertical gallery (images + captions only, NO tags) -->
+    <!-- Left (~70%): Vertical gallery with hidden scrollbar -->
     <section class="gallery-pane" aria-label="Project gallery">
       <div class="gallery-stack">
         {project.images.map((img) => (
-        <figure
-          class:list={[
-            'image-card',
-            {
-              'image-card--full': img.fullWidth,
-              'image-card--fit-height': img.fitMaxHeight,
-            },
-          ]}
-        >
+          <figure
+            class:list={[
+              'image-card',
+              {
+                'image-card--full': img.fullWidth,
+                'image-card--fit-height': img.fitMaxHeight,
+              },
+            ]}
+          >
             <img
               src={img.src}
               alt={img.alt}
@@ -67,19 +69,16 @@ const backHref = withBase(
       </div>
     </section>
 
-    <!-- Right (~30%): Independently scrollable info column -->
+    <!-- Right (~30%): Independently scrollable info column matching filter modal -->
     <aside class="info-pane" aria-label="Project details">
       <div class="info-inner">
-        <a
-          href={backHref}
-          class="pill-btn desktop-back"
-        >
-          Back to folder
-        </a>
-
+        <p class="info-path desktop-only">{pathLabel}</p>
+        {project.date && <p class="info-date desktop-only">{project.date}</p>}
         <h1 class="text-title desktop-title">{project.title}</h1>
 
-        {project.date && <p class="text-subtitle info-date">{project.date}</p>}
+        <a class="info-cta" href={contactHref}>
+          I need something similar &rarr;
+        </a>
 
         {project.summary && (
           <div
@@ -89,59 +88,40 @@ const backHref = withBase(
         )}
 
         {project.software.length > 0 && (
-          <p class="text-body info-software">
-            <strong>Software:</strong> {project.software.join(', ')}
-          </p>
+          <div class="info-meta">
+            <span class="info-label">Software</span>
+            <p class="text-body info-values">{project.software.join(', ')}</p>
+          </div>
         )}
 
         {project.tags.length > 0 && (
-          <div class="info-tags" aria-label="Project tags">
-            {project.tags.map((tag) => (
-              <a
-                href={withBase(`/filter?mode=projects&tags=${encodeURIComponent(tag)}`)}
-                class="pill-btn text-subtitle tag-pill"
-              >
-                #{tag}
-              </a>
-            ))}
+          <div class="info-meta" aria-label="Project tags">
+            <span class="info-label">Tags</span>
+            <div class="info-tags">
+              {project.tags.map((tag) => (
+                <a
+                  href={withBase(`/filter?mode=projects&tags=${encodeURIComponent(tag)}`)}
+                  class="info-tag-link"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
           </div>
         )}
+
+        <a href={backHref} class="info-back-link">
+          &larr; Back to folder
+        </a>
       </div>
     </aside>
   </article>
 </Layout>
 
 <style>
-  /* Text scale tokens */
-  .text-title {
-    margin: 0;
-    color: var(--color-accent);
-    font-family: var(--font-display);
-    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
-    line-height: 1.15;
-    text-transform: uppercase;
-  }
-
-  .text-body {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.55;
-    color: var(--color-text);
-  }
-
-  .text-subtitle {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 0.8rem; /* 80% of 1rem body */
-    line-height: 1.4;
-    opacity: 0.7;
-  }
-
-  /* Desktop split layout: 70% / 30% with independent scroll */
   .project-layout {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(260px, 3fr);
+    grid-template-columns: minmax(0, 7fr) minmax(290px, 3fr);
     height: calc(100vh - var(--nav-height));
     overflow: hidden;
   }
@@ -153,7 +133,14 @@ const backHref = withBase(
   .gallery-pane {
     height: 100%;
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     padding: 1.75rem 1.5rem 3rem;
+    background-color: var(--color-surface);
+  }
+
+  .gallery-pane::-webkit-scrollbar {
+    display: none;
   }
 
   .gallery-stack {
@@ -165,58 +152,31 @@ const backHref = withBase(
   }
 
   .image-card {
-      margin: 0;
-      background-color: transparent;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Default (fullWidth off): natural size, never bigger than column or viewport */
-    .image-card img {
-      width: auto;
-      max-width: 100%;
-      max-height: calc(100vh - var(--nav-height) - 5.5rem);
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    /* fullWidth on: scale UP to fill width, stopping at the max-height cap */
-    .image-card--full {
-      width: 100%;
-    }
-
-    .image-card--full img {
-      width: 100%;
-      height: auto;
-      max-height: calc(100vh - var(--nav-height) - 5.5rem);
-      object-fit: contain;
-    }
-
-    .image-card figcaption {
-      width: 100%;
-      padding: 0.7rem 0.5rem 0;
-      text-align: center;
-    }
-
-    .image-card--fit-height img {
-      max-height: 80vh;
-    }
-
-  .image-card--compact {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .image-card--compact img {
+  .image-card img {
     width: auto;
     max-width: 100%;
-    max-height: calc(100vh - var(--nav-height) - 5rem);
+    max-height: calc(100vh - var(--nav-height) - 5.5rem);
+    height: auto;
     object-fit: contain;
+  }
+
+  .image-card--full {
+    width: 100%;
+  }
+
+  .image-card--full img {
+    width: 100%;
+    max-height: calc(100vh - var(--nav-height) - 5.5rem);
+    object-fit: contain;
+  }
+
+  .image-card--fit-height img {
+    max-height: 80vh;
   }
 
   .info-pane {
@@ -224,29 +184,137 @@ const backHref = withBase(
     overflow-y: auto;
     border-left: 1.5px solid var(--color-surface);
     background-color: var(--color-bg);
-    padding: 1.75rem 1.5rem 3rem;
+    padding: 1.85rem 1.75rem 3rem;
+    scrollbar-color: var(--color-accent) var(--color-surface);
   }
 
   .info-inner {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.9rem;
+    gap: 0.7rem;
+    min-height: 100%;
+  }
+
+  .info-path {
+    margin: 0;
+    font-size: 0.82rem;
+    color: rgba(63, 46, 73, 0.72);
+  }
+
+  .info-date {
+    margin: 0.1rem 0 0;
+    font-size: 0.86rem;
+    color: rgba(63, 46, 73, 0.78);
+  }
+
+  .text-title {
+    margin: 0;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    line-height: 1.2;
+  }
+
+  .info-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    margin: 0.25rem 0 0.35rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .info-cta:hover {
+    filter: brightness(0.96);
+  }
+
+  .text-body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+
+  .info-description :global(p) {
+    margin: 0 0 0.7rem;
+  }
+
+  .info-description :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .info-description :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .info-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.35rem;
+  }
+
+  .info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(63, 46, 73, 0.68);
+    font-weight: 700;
+  }
+
+  .info-values {
+    font-size: 0.92rem;
   }
 
   .info-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.25rem;
+    gap: 0.2rem 0.55rem;
   }
 
-  .tag-pill {
-    padding: 0.35rem 0.7rem;
-    text-transform: lowercase;
+  .info-tag-link {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: rgba(63, 46, 73, 0.62);
+    text-decoration: none;
   }
 
-  /* Mobile / narrow screens: Title -> Gallery -> Info */
+  .info-tag-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .info-back-link {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .info-back-link:hover {
+    text-decoration: underline;
+  }
+
+  .text-subtitle {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    opacity: 0.7;
+  }
+
   @media (max-width: 860px) {
     .project-layout {
       display: flex;
@@ -259,11 +327,11 @@ const backHref = withBase(
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.85rem;
+      gap: 0.45rem;
       padding: 1.5rem 1.25rem 0.5rem;
     }
 
-    .desktop-back,
+    .desktop-only,
     .desktop-title {
       display: none;
     }
@@ -281,25 +349,5 @@ const backHref = withBase(
       border-top: 1.5px solid var(--color-surface);
       padding: 1.5rem 1.25rem 3rem;
     }
-  }
-
-  .info-description :global(p) {
-    margin: 0 0 0.75rem;
-  }
-
-  .info-description :global(p:last-child) {
-    margin-bottom: 0;
-  }
-
-  .info-description :global(a) {
-    color: var(--color-accent);
-    text-decoration: underline;
-    font-weight: 600;
-  }
-
-  .info-description :global(ul),
-  .info-description :global(blockquote) {
-    margin: 0 0 0.75rem;
-    padding-left: 1.25rem;
   }
 </style>

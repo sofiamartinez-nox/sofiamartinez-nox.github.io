@@ -11,9 +11,61 @@ import {
   sanitizeFileName,
   saveProjects,
 } from './manifests.mjs';
+import { ROOT } from './taxonomy.mjs';
+
+const IGNORED_PAIRS_FILE = path.join(ROOT, 'src', 'data', 'ignored-tag-pairs.json');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UI_DIR = path.join(__dirname, 'ui');
+
+function normalizePairKey(pair) {
+  if (!Array.isArray(pair) || pair.length !== 2) return null;
+  const a = String(pair[0] || '').trim().toLowerCase().replace(/\s+/g, '-');
+  const b = String(pair[1] || '').trim().toLowerCase().replace(/\s+/g, '-');
+  if (!a || !b || a === b) return null;
+  return [a, b].sort();
+}
+
+function loadIgnoredTagPairs() {
+  if (!fs.existsSync(IGNORED_PAIRS_FILE)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(IGNORED_PAIRS_FILE, 'utf8'));
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const entry of raw) {
+      const pair = Array.isArray(entry) ? entry : String(entry || '').split('||');
+      const norm = normalizePairKey(pair);
+      if (!norm) continue;
+      const key = norm.join('||');
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(norm);
+      }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function saveIgnoredTagPairs(pairs) {
+  const seen = new Set();
+  const out = [];
+  for (const entry of Array.isArray(pairs) ? pairs : []) {
+    const pair = Array.isArray(entry) ? entry : String(entry || '').split('||');
+    const norm = normalizePairKey(pair);
+    if (!norm) continue;
+    const key = norm.join('||');
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(norm);
+    }
+  }
+  fs.mkdirSync(path.dirname(IGNORED_PAIRS_FILE), { recursive: true });
+  fs.writeFileSync(IGNORED_PAIRS_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
+  return out;
+}
 
 const UI_MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -77,6 +129,20 @@ export function startStudioServer() {
         return sendJson(res, 400, { ok: false, error: String(err) });
       }
     }
+
+    if (req.method === 'GET' && url.pathname === '/api/ignored-tag-pairs') {
+          return sendJson(res, 200, loadIgnoredTagPairs());
+        }
+
+        if (req.method === 'POST' && url.pathname === '/api/ignored-tag-pairs') {
+          try {
+            const parsed = await readJsonBody(req);
+            const pairs = saveIgnoredTagPairs(parsed.pairs || []);
+            return sendJson(res, 200, { ok: true, pairs });
+          } catch (err) {
+            return sendJson(res, 400, { ok: false, error: String(err) });
+          }
+        }
 
     if (req.method === 'GET' && url.pathname === '/api/projects') {
       return sendJson(res, 200, loadProjects());
