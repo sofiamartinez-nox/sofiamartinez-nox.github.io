@@ -1,0 +1,62 @@
+{
+  "slug": "eirene-tarnis-character-design",
+  "title": "Eirene Tarnis - Character Design",
+  "categorySlug": "concept-art",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "concept-art",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "eirene_cover.webp",
+  "date": "July 2026",
+  "software": [
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "eireneportfolio_1.webp",
+      "alt": "Character concept art sheet for Eirene Tarnis from Project Ariadne, featuring full-body illustrations of a female character with bright orange hair wearing a white crop top, brown pants, knee-high boots, and a hooded scarf. The sheet includes front, back, and side views, detailed texture close-ups, and four alternative face options in a neutral, determined expression.",
+      "tags": [],
+      "caption": "Her base design! These are the clothes she'll be wearing across her adventures."
+    },
+    {
+      "file": "eireneportfolio_2.webp",
+      "alt": "Concept art sheet on a textured parchment background showing a character with a hooded top and tan trousers, accompanied by detailed sketches of a leather personal diary with intricate cover designs and a small belt pouch.",
+      "tags": [],
+      "caption": "Her adventure diary lets her record her present, but is not void of her past. Her family's crest, some notes and friend's wishes are always with her."
+    },
+    {
+      "file": "eireneportfolio_3.webp",
+      "alt": "Concept art sheet detailing the Sesh Trium Seal Device, featuring close-ups of the magical gauntlet and diagrams illustrating stages of corruption where a character's arm turns purple and starlit.",
+      "tags": [],
+      "caption": "Thaum (this world's magic) has become available for all with the invention of gadgets like this one. But they don't come without a cost."
+    },
+    {
+      "file": "eireneportfolio_4.webp",
+      "alt": "Concept art layout for fantasy game items labeled Weapon, Potions, and Grenade. The Weapon section shows a telescoping staff and a glowing cylinder container. The Potions section features a dual-chambered hourglass-like bottle containing red and white liquid. The Grenade section shows blue spherical and cylindrical explosives with intricate metal caps.",
+      "tags": [],
+      "caption": "Some useful stuff for her journey."
+    },
+    {
+      "file": "eireneportfolio_5.webp",
+      "alt": "Concept art sheet of a female character with bright orange hair, featuring different city outfits labeled 1, 2, and 3, along with sketches of a sandstorm mask on the left. The character is shown in front, back, and side views against a textured parchment background.",
+      "tags": [],
+      "caption": "Explorations for her clothes inside the academy and protective gear for environmental threaths."
+    },
+    {
+      "file": "eireneportfolio_6.webp",
+      "alt": "Digital concept art sheet on aged parchment showing three female character outfit variations labeled 1, 2, and 3, featuring earth-toned desert-style clothing with crop tops, vests, hoods, and tall boots. On the right, three small headpiece detail sketches show front, back, and side views of the white hooded scarf.",
+      "tags": [],
+      "caption": "."
+    },
+    {
+      "file": "eireneportfolio_7.webp",
+      "alt": "Concept art featuring a character design progression from a dark silhouette, to front and back line art sketches, to fully colored front and back views. The character has short red hair, a hooded cowl, a crop top, a vest, cargo pants, and tall boots in an adventurous style.",
+      "tags": [],
+      "caption": "."
+    }
+  ],
+  "summary": "Full design for Eirene Tarnis, the protagonist of this adventure.\n\nShe's the descendant of a prestiged family in the Ptolemaic empire, but senses there's something off with the system behind it and will leave her academic post in search for answers.\n\nThis character design was made for [Epygraph Studio](https://epygraph.studio/es), for [Project Ariadne](https://epygraph.studio/games/project-ariadne-soon) in my time as lead concept artist. Really a blast to work with them :)"
+}
