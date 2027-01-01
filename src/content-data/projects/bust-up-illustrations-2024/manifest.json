@@ -1,0 +1,58 @@
+{
+  "slug": "bust-up-illustrations-2024",
+  "title": "Bust-Up Illustrations 2024",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "bustup2024_cover.webp",
+  "date": "2024",
+  "software": [
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "bustup_2024_1.webp",
+      "alt": "An anime-style digital painting captures a tender moment between a woman with blonde hair, adorned in a flower crown and botanical markings on her face, and a man with wavy reddish-brown hair and freckles. They stand close together in a warm, golden-hued forest setting, gazing affectionately into each other's eyes as if about to kiss. Their bodies are framed by softly lit green foliage in the foreground, creating a romantic and serene atmosphere.",
+      "tags": [
+        "anime",
+        "couple",
+        "fanart",
+        "my-candy-love",
+        "romance",
+        "sucrette",
+        "thomas"
+      ],
+      "caption": "Couple fanart of Sucrette and Thomas from My Candy Love"
+    },
+    {
+      "file": "bustup_2024_2.webp",
+      "alt": "An anime-style digital illustration of a smiling couple embracing against a plain white background. On the left, a man with dark hair featuring a white streak and blue eyes looks outward with a confident, slight smirk. On the right, a woman with long brown hair, bangs, and a pink hair clip rests her head happily against his shoulder with her eyes closed in joy. She wears a light blue top and wraps her arms around him, while he wears a black shirt with a light blue long-sleeved layer.",
+      "tags": [
+        "anime",
+        "fanart",
+        "jason",
+        "my-candy-love",
+        "sucrette"
+      ],
+      "caption": "Couple fanart of Sucrette and Jason from My Candy Love"
+    },
+    {
+      "file": "bustup_x_2.webp",
+      "alt": "Digital portrait of Sailor Uranus from Sailor Moon, rendered with a serene expression and soft golden backlighting. The character has short blonde hair, large detailed eyes, and wears a navy collar with a blue choker and a gold bow featuring a blue center jewel. The warm, glowing background creates a peaceful and ethereal atmosphere, with the artist signature 'NOX' visible in the bottom right corner.",
+      "tags": [
+        "anime",
+        "fanart",
+        "girl",
+        "sailor-moon",
+        "sailor-uranus"
+      ],
+      "caption": "Sailor Uranus"
+    }
+  ],
+  "summary": "Various illustrations done in 2024 :>"
+}

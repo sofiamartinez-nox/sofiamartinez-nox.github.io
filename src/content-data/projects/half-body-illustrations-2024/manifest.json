@@ -1,0 +1,79 @@
+{
+  "slug": "half-body-illustrations-2024",
+  "title": "Half Body Illustrations 2024",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "halfbody2024_cover.webp",
+  "date": "2024",
+  "software": [],
+  "hidden": true,
+  "images": [
+    {
+      "file": "halfbody_2024_1.webp",
+      "alt": "An anime digital illustration of Gon Freecss from Hunter x Hunter, smiling wide with excitement and clenched fists. He has spiky black hair with green highlights, large amber eyes, and wears his signature green jacket with orange trim over matching pants. The background is a soft abstract jungle-like pattern in pale greens and grays, with two small orange triangular shapes floating near his head to suggest energetic movement.",
+      "tags": [
+        "anime",
+        "fanart",
+        "gon-hxh",
+        "half-body",
+        "hunter-x-hunter"
+      ],
+      "caption": "Gon"
+    },
+    {
+      "file": "halfbody_2024_2.webp",
+      "alt": "Digital art of Hisoka Morow from Hunter x Hunter, depicted with bright pink and blue hair, pale skin, and a playful, cunning expression as he sticks out his tongue. He wears his signature white top with blue heart and triangle symbols, holds an ace of spades playing card in his crossed arms, and is set against a soft purple-toned background with floating card suit symbols.",
+      "tags": [
+        "anime",
+        "fanart",
+        "half-body",
+        "hisoka",
+        "hunter-x-hunter"
+      ],
+      "caption": "Hisoka"
+    },
+    {
+      "file": "halfbody_2024_3.webp",
+      "alt": "An anime-style digital illustration of Kurapika from Hunter x Hunter, set against a dark background with floating chains and subtle eye motifs. He has short blonde hair, intense blue eyes, and a neutral, determined expression. He wears a purple and yellow tabard over a white long-sleeved shirt and is shown conjuring metallic chains that wrap around his fingers. The mood is tense and serious, highlighting his Nen abilities.",
+      "tags": [
+        "anime",
+        "fanart",
+        "half-body",
+        "hunter-x-hunter",
+        "kurapika"
+      ],
+      "caption": "Kurapika"
+    },
+    {
+      "file": "halfbody_2024_4.webp",
+      "alt": "halfbody_2024_4.webp",
+      "tags": [
+        "anime",
+        "fanart",
+        "half-body",
+        "hunter-x-hunter",
+        "killua"
+      ],
+      "caption": "Killua"
+    },
+    {
+      "file": "halfbody_2024_5.webp",
+      "alt": "halfbody_2024_5.webp",
+      "tags": [
+        "anime",
+        "fanart",
+        "half-body",
+        "hunter-x-hunter",
+        "leorio"
+      ],
+      "caption": "Leorio"
+    }
+  ],
+  "summary": "Illustration cards of the main cast from Hunter x Hunter!"
+}

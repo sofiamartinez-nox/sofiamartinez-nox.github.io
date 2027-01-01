@@ -1,35 +1,95 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { withBase } from '../data/folders';
+import { CATEGORIES, withBase } from '../data/folders';
 import { PROJECTS } from '../data/projects';
 import { renderMarkdown } from '../data/markdown';
+import ignoredTagPairsRaw from '../data/ignored-tag-pairs.json';
 
-const allImages = PROJECTS.flatMap((project) =>
-    project.images.map((img) => ({
-        ...img,
-        projectSlug: project.slug,
-        projectTitle: project.title,
-        projectSummary: project.summary ?? '',
-        projectSummaryHtml: renderMarkdown(project.summary ?? ''),
-        projectDate: project.date ?? '',
-        projectSoftware: project.software ?? [],
-        pathLabel: `${project.categorySlug} / ${project.folderSlug} / ${project.title}`,
-    })),
-);
+const allImages = PROJECTS.flatMap((project) => {
+    const placements = project.placements?.length
+        ? project.placements
+        : [{ categorySlug: project.categorySlug, folderSlug: project.folderSlug }];
 
-const allTags = Array.from(
-    new Set([
-        ...PROJECTS.flatMap((p) => p.tags),
-        ...allImages.flatMap((img) => img.tags),
-    ]),
-).sort();
+    return project.images.map((img) => {
+        const inheritedTags = img.tags.length > 0 ? img.tags : project.tags;
+        const combinedTags = Array.from(new Set([...img.tags, ...project.tags]));
+
+        return {
+            ...img,
+            tags: combinedTags,
+            ownTags: img.tags,
+            projectSlug: project.slug,
+            projectTitle: project.title,
+            projectSummary: project.summary ?? '',
+            projectSummaryHtml: renderMarkdown(project.summary ?? ''),
+            projectDate: project.date ?? '',
+            projectSoftware: project.software ?? [],
+            categorySlug: project.categorySlug,
+            folderSlug: project.folderSlug,
+            placements,
+            pathLabel: `${project.categorySlug} / ${project.folderSlug} / ${project.title}`,
+            searchTitle: project.title,
+            searchSummary: project.summary ?? '',
+            searchSoftware: project.software ?? [],
+            searchPlacements: placements,
+            searchTags: Array.from(new Set([...inheritedTags, ...combinedTags])),
+        };
+    });
+});
+
+const projectSearchEntries = PROJECTS.map((project) => {
+    const placements = project.placements?.length
+        ? project.placements
+        : [{ categorySlug: project.categorySlug, folderSlug: project.folderSlug }];
+
+    return {
+        slug: project.slug,
+        title: project.title,
+        summary: project.summary ?? '',
+        date: project.date ?? '',
+        software: project.software ?? [],
+        tags: project.tags,
+        categorySlug: project.categorySlug,
+        folderSlug: project.folderSlug,
+        placements,
+        imageAlts: project.images.map((img) => img.alt ?? ''),
+        imageCaptions: project.images.map((img) => img.caption ?? ''),
+        imageTags: project.images.flatMap((img) => img.tags ?? []),
+    };
+});
+
+const allSoftware = Array.from(
+    new Set(PROJECTS.flatMap((p) => p.software ?? []).map((s) => s.trim()).filter(Boolean)),
+).sort((a, b) => a.localeCompare(b));
+
+const categoryOptions = CATEGORIES.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    folders: c.folders.map((f) => ({ slug: f.slug, name: f.name })),
+}));
 
 const contactHref = withBase('/contact');
 ---
 
 <Layout title="Filter — Nox Studio">
     <section class="filter-page">
-        <h1>Filter by Tag</h1>
+        <h1>Search &amp; Filter</h1>
+
+        <form class="search-bar" id="filter-search-form" role="search">
+            <label class="sr-only" for="filter-query">
+                Search projects and images
+            </label>
+            <input
+                id="filter-query"
+                name="q"
+                type="search"
+                placeholder="Search title, tags, alt, caption, software, folder..."
+                autocomplete="off"
+            />
+            <button type="button" class="pill-btn" id="clear-all" hidden>
+                Reset all
+            </button>
+        </form>
 
         <div class="controls-bar">
             <div class="mode-bar" role="group" aria-label="Result type">
@@ -45,39 +105,39 @@ const contactHref = withBase('/contact');
                 </button>
             </div>
 
-            <div class="filter-dropdown">
-                <span class="filter-dropdown__label">Filters:</span>
-                <details class="dropdown" id="tag-dropdown">
-                    <summary class="pill-btn dropdown__trigger">
-                        <span id="dropdown-summary">Select tags...</span>
-                    </summary>
-                    <div class="dropdown__menu" id="tag-bar">
-                        {allTags.map((tag) => (
-                            <label class="dropdown__option">
-                                <input
-                                    type="checkbox"
-                                    value={tag}
-                                    data-tag={tag}
-                                />
-                                <span>{tag}</span>
-                            </label>
+            <div class="facets-bar">
+                <label class="facet-select">
+                    <span class="facet-label">Category</span>
+                    <select id="facet-category">
+                        <option value="">All categories</option>
+                        {categoryOptions.map((cat) => (
+                            <option value={cat.slug}>{cat.name}</option>
                         ))}
-                    </div>
-                </details>
-                <button
-                    type="button"
-                    class="pill-btn"
-                    id="clear-tags"
-                    hidden
-                >
-                    Clear
-                </button>
+                    </select>
+                </label>
+
+                <label class="facet-select">
+                    <span class="facet-label">Folder</span>
+                    <select id="facet-folder">
+                        <option value="">All folders</option>
+                    </select>
+                </label>
+
+                <label class="facet-select">
+                    <span class="facet-label">Software</span>
+                    <select id="facet-software">
+                        <option value="">All software</option>
+                        {allSoftware.map((sw) => (
+                            <option value={sw.toLowerCase()}>{sw}</option>
+                        ))}
+                    </select>
+                </label>
             </div>
         </div>
 
         <p id="filter-status"></p>
 
-        <div class="results-grid" data-results="projects">
+        <div class="results-grid" data-results="projects" hidden>
             {PROJECTS.map((project) => (
                 <a
                     href={withBase(`/projects/${project.slug}`)}
@@ -86,7 +146,7 @@ const contactHref = withBase('/contact');
                         { "result-card--pixel": project.isPixelArt },
                     ]}
                     data-filter-item="projects"
-                    data-tags={project.tags.join(",")}
+                    data-project-slug={project.slug}
                 >
                     <div class="result-card__frame">
                         <img
@@ -113,7 +173,6 @@ const contactHref = withBase('/contact');
                         { "masonry-card--pixel": img.isPixelArt },
                     ]}
                     data-filter-item="images"
-                    data-tags={img.tags.join(",")}
                     data-image-index={idx}
                 >
                     <img
@@ -179,38 +238,364 @@ const contactHref = withBase('/contact');
         </div>
     </div>
 
-    <script define:vars={{ allImages, baseUrl: withBase('/projects/') }}>
+    <script
+        define:vars={{
+            allImages,
+            projectSearchEntries,
+            categoryOptions,
+            ignoredTagPairsRaw,
+            baseUrl: withBase('/projects/'),
+        }}
+    >
+        const MATCH_MODE = {
+            queryTokens: 'AND',
+            tags: 'AND',
+            placements: 'AND',
+            software: 'AND',
+        };
+
+        const ignoredPairs = new Set(
+            (Array.isArray(ignoredTagPairsRaw) ? ignoredTagPairsRaw : [])
+                .map((pair) => {
+                    if (!Array.isArray(pair) || pair.length !== 2) return '';
+                    const a = String(pair[0] ?? '').trim().toLowerCase();
+                    const b = String(pair[1] ?? '').trim().toLowerCase();
+                    return a && b ? [a, b].sort().join('::') : '';
+                })
+                .filter(Boolean),
+        );
+
+        const isIgnoredSimilarPair = (a, b) => {
+            const x = String(a ?? '').trim().toLowerCase();
+            const y = String(b ?? '').trim().toLowerCase();
+            if (!x || !y || x === y) return false;
+            return ignoredPairs.has([x, y].sort().join('::'));
+        };
+
+        const normalizeText = (value) =>
+            String(value ?? '')
+                .toLowerCase()
+                .replace(/[-_/]+/g, ' ')
+                .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+        const foldSingular = (token, contextTags = []) => {
+            const t = String(token ?? '').trim().toLowerCase();
+            if (t.length <= 3) return t;
+
+            let candidate = t;
+            if (t.endsWith('ies') && t.length > 4) {
+                candidate = `${t.slice(0, -3)}y`;
+            } else if (/(ches|shes|xes|zes|sses)$/i.test(t) && t.length > 5) {
+                candidate = t.slice(0, -2);
+            } else if (t.endsWith('s') && !t.endsWith('ss')) {
+                candidate = t.slice(0, -1);
+            }
+
+            if (candidate !== t && contextTags.some((tag) => isIgnoredSimilarPair(t, tag))) {
+                return t;
+            }
+            return candidate;
+        };
+
+        const buildTokenVariants = (rawQuery, contextTags = []) => {
+            const norm = normalizeText(rawQuery);
+            if (!norm) return [];
+            return norm
+                .split(' ')
+                .filter(Boolean)
+                .map((word) => {
+                    const folded = foldSingular(word, contextTags);
+                    return Array.from(new Set([word, folded]));
+                });
+        };
+
+        const matchesTokenGroup = (variants, weightedFields) =>
+            variants.some((variant) =>
+                weightedFields.some((field) => field.text.includes(variant)),
+            );
+
+        const scoreWeightedFields = (tokenGroups, weightedFields) => {
+            if (tokenGroups.length === 0) return 0;
+            let score = 0;
+            for (const variants of tokenGroups) {
+                for (const field of weightedFields) {
+                    if (variants.some((v) => field.text.includes(v))) {
+                        score += field.weight;
+                    }
+                }
+            }
+            return score;
+        };
+
+        const combine = (mode, predicates) => {
+            if (predicates.length === 0) return true;
+            return mode === 'OR'
+                ? predicates.some(Boolean)
+                : predicates.every(Boolean);
+        };
+
+        const projectDocs = projectSearchEntries.map((p) => {
+            const placements = Array.isArray(p.placements) && p.placements.length > 0
+                ? p.placements
+                : [{ categorySlug: p.categorySlug, folderSlug: p.folderSlug }];
+
+            const allTags = Array.from(new Set([...(p.tags ?? []), ...(p.imageTags ?? [])]));
+            return {
+                slug: p.slug,
+                placements,
+                software: (p.software ?? []).map((s) => s.toLowerCase()),
+                tags: allTags.map((t) => t.toLowerCase()),
+                weightedFields: [
+                    { text: normalizeText(p.title), weight: 5 },
+                    { text: normalizeText(allTags.join(' ')), weight: 4 },
+                    { text: normalizeText([...(p.imageAlts ?? []), ...(p.imageCaptions ?? [])].join(' ')), weight: 3 },
+                    { text: normalizeText((p.software ?? []).join(' ')), weight: 2 },
+                    { text: normalizeText([...placements.flatMap((pl) => [pl.categorySlug, pl.folderSlug]), p.date ?? ''].join(' ')), weight: 2 },
+                    { text: normalizeText(p.summary ?? ''), weight: 1 },
+                ],
+            };
+        });
+
+        const projectBySlug = new Map(projectDocs.map((d) => [d.slug, d]));
+
+        const imageDocs = allImages.map((img, idx) => {
+            const placements = Array.isArray(img.searchPlacements) && img.searchPlacements.length > 0
+                ? img.searchPlacements
+                : [{ categorySlug: img.categorySlug, folderSlug: img.folderSlug }];
+
+            const software = Array.isArray(img.searchSoftware) ? img.searchSoftware : [];
+            const tags = Array.isArray(img.searchTags) ? img.searchTags : (img.tags ?? []);
+
+            return {
+                idx,
+                placements,
+                software: software.map((s) => String(s).toLowerCase()),
+                tags: tags.map((t) => String(t).toLowerCase()),
+                weightedFields: [
+                    { text: normalizeText(img.caption ?? ''), weight: 5 },
+                    { text: normalizeText(img.tags?.join(' ') ?? ''), weight: 4 },
+                    { text: normalizeText(img.alt ?? ''), weight: 4 },
+                    { text: normalizeText(img.searchTitle ?? img.projectTitle ?? ''), weight: 3 },
+                    { text: normalizeText(software.join(' ')), weight: 2 },
+                    { text: normalizeText([...placements.flatMap((pl) => [pl.categorySlug, pl.folderSlug]), img.projectDate ?? ''].join(' ')), weight: 2 },
+                    { text: normalizeText(img.searchSummary ?? img.projectSummary ?? ''), weight: 1 },
+                ],
+            };
+        });
+
         const params = new URLSearchParams(window.location.search);
-        const rawTags = params.get("tags") ?? params.get("q") ?? "";
-        let activeTags = rawTags
-            .split(",")
+        let mode = params.get('mode') === 'images' ? 'images' : 'projects';
+        let queryText = params.get('q') ?? '';
+        let activeCategory = (params.get('category') ?? '').trim().toLowerCase();
+        let activeFolder = (params.get('folder') ?? '').trim().toLowerCase();
+        let activeSoftware = (params.get('software') ?? '').trim().toLowerCase();
+        let activeTags = (params.get('tags') ?? '')
+            .split(',')
             .map((t) => t.trim().toLowerCase())
             .filter(Boolean);
-        let mode = params.get("mode") === "images" ? "images" : "projects";
 
-        const searchInput = document.getElementById("tag-search");
-        const status = document.getElementById("filter-status");
-        const dropdown = document.getElementById("tag-dropdown");
-        const dropdownSummary = document.getElementById("dropdown-summary");
-        const clearBtn = document.getElementById("clear-tags");
-        const modeButtons = Array.from(document.querySelectorAll("[data-mode]"));
-        const tagCheckboxes = Array.from(document.querySelectorAll("#tag-bar [data-tag]"));
-        const grids = Array.from(document.querySelectorAll("[data-results]"));
+        const searchForm = document.getElementById('filter-search-form');
+        const queryInput = document.getElementById('filter-query');
+        const navSearchInput = document.getElementById('tag-search');
+        const categorySelect = document.getElementById('facet-category');
+        const folderSelect = document.getElementById('facet-folder');
+        const softwareSelect = document.getElementById('facet-software');
+        const status = document.getElementById('filter-status');
+        const clearAllBtn = document.getElementById('clear-all');
+        const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
+        const grids = Array.from(document.querySelectorAll('[data-results]'));
 
-        const modal = document.getElementById("image-modal");
-        const modalClose = document.getElementById("modal-close");
-        const modalImg = document.getElementById("modal-img");
-        const modalPath = document.getElementById("modal-path");
-        const modalDate = document.getElementById("modal-date");
-        const modalTitle = document.getElementById("modal-title");
-        const modalDesc = document.getElementById("modal-desc");
-        const modalSoftwareWrap = document.getElementById("modal-software-wrap");
-        const modalSoftware = document.getElementById("modal-software");
-        const modalTagsWrap = document.getElementById("modal-tags-wrap");
-        const modalTags = document.getElementById("modal-tags");
-        const modalProjectLink = document.getElementById("modal-project-link");
+        const projectCards = Array.from(document.querySelectorAll('[data-filter-item="projects"]'));
+        const imageCards = Array.from(document.querySelectorAll('[data-filter-item="images"]'));
+
+        const modal = document.getElementById('image-modal');
+        const modalClose = document.getElementById('modal-close');
+        const modalImg = document.getElementById('modal-img');
+        const modalPath = document.getElementById('modal-path');
+        const modalDate = document.getElementById('modal-date');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalSoftwareWrap = document.getElementById('modal-software-wrap');
+        const modalSoftware = document.getElementById('modal-software');
+        const modalTagsWrap = document.getElementById('modal-tags-wrap');
+        const modalTags = document.getElementById('modal-tags');
+        const modalProjectLink = document.getElementById('modal-project-link');
 
         let lastTrigger = null;
+
+        const populateFolderOptions = () => {
+            if (!folderSelect) return;
+            const prev = activeFolder;
+            const folders = activeCategory
+                ? (categoryOptions.find((c) => c.slug === activeCategory)?.folders ?? [])
+                : categoryOptions.flatMap((c) => c.folders);
+
+            const seen = new Set();
+            folderSelect.innerHTML = '<option value="">All folders</option>';
+            for (const f of folders) {
+                if (seen.has(f.slug)) continue;
+                seen.add(f.slug);
+                const opt = document.createElement('option');
+                opt.value = f.slug;
+                opt.textContent = f.name;
+                folderSelect.appendChild(opt);
+            }
+
+            if (prev && seen.has(prev)) {
+                folderSelect.value = prev;
+            } else {
+                activeFolder = '';
+                folderSelect.value = '';
+            }
+        };
+
+        const matchesFacets = (doc) => {
+            const placementChecks = [];
+            if (activeCategory) {
+                placementChecks.push(doc.placements.some((pl) => pl.categorySlug === activeCategory));
+            }
+            if (activeFolder) {
+                placementChecks.push(doc.placements.some((pl) => pl.folderSlug === activeFolder));
+            }
+            const placementOk = combine(MATCH_MODE.placements, placementChecks);
+
+            const softwareOk = activeSoftware
+                ? combine(MATCH_MODE.software, [doc.software.includes(activeSoftware)])
+                : true;
+
+            const tagsOk = activeTags.length > 0
+                ? combine(
+                    MATCH_MODE.tags,
+                    activeTags.map((tag) => {
+                        const folded = foldSingular(tag, doc.tags);
+                        return doc.tags.includes(tag) || doc.tags.includes(folded);
+                    }),
+                )
+                : true;
+
+            return placementOk && softwareOk && tagsOk;
+        };
+
+        const evaluateDoc = (doc) => {
+            if (!matchesFacets(doc)) return { matched: false, score: 0 };
+
+            const trimmedQuery = queryText.trim();
+            const tokenGroups = buildTokenVariants(trimmedQuery, doc.tags);
+            if (tokenGroups.length === 0) return { matched: true, score: 0 };
+
+            const groupChecks = tokenGroups.map((variants) =>
+                matchesTokenGroup(variants, doc.weightedFields),
+            );
+            const matched = combine(MATCH_MODE.queryTokens, groupChecks);
+            if (!matched) return { matched: false, score: 0 };
+
+            return {
+                matched: true,
+                score: scoreWeightedFields(tokenGroups, doc.weightedFields),
+            };
+        };
+
+        const syncUrl = () => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('mode', mode);
+            const trimmedQuery = queryText.trim();
+            if (trimmedQuery) url.searchParams.set('q', trimmedQuery);
+            else url.searchParams.delete('q');
+            if (activeCategory) url.searchParams.set('category', activeCategory);
+            else url.searchParams.delete('category');
+            if (activeFolder) url.searchParams.set('folder', activeFolder);
+            else url.searchParams.delete('folder');
+            if (activeSoftware) url.searchParams.set('software', activeSoftware);
+            else url.searchParams.delete('software');
+            if (activeTags.length > 0) url.searchParams.set('tags', activeTags.join(','));
+            else url.searchParams.delete('tags');
+            window.history.replaceState({}, '', url.toString());
+        };
+
+        const render = () => {
+            for (const grid of grids) {
+                grid.hidden = grid.dataset.results !== mode;
+            }
+            for (const btn of modeButtons) {
+                btn.classList.toggle('is-active', btn.dataset.mode === mode);
+            }
+
+            const trimmedQuery = queryText.trim();
+            let visibleCount = 0;
+
+            if (mode === 'projects') {
+                const ranked = [];
+                for (const card of projectCards) {
+                    const slug = card.dataset.projectSlug ?? '';
+                    const doc = projectBySlug.get(slug);
+                    const res = doc ? evaluateDoc(doc) : { matched: false, score: 0 };
+                    card.style.display = res.matched ? '' : 'none';
+                    if (res.matched) {
+                        visibleCount += 1;
+                        ranked.push({ card, score: res.score });
+                    }
+                }
+                if (trimmedQuery) {
+                    ranked.sort((a, b) => b.score - a.score);
+                    const parent = projectCards[0]?.parentElement;
+                    if (parent) {
+                        for (const item of ranked) parent.appendChild(item.card);
+                    }
+                }
+            } else {
+                const ranked = [];
+                for (const card of imageCards) {
+                    const idx = Number(card.dataset.imageIndex);
+                    const doc = imageDocs[idx];
+                    const res = doc ? evaluateDoc(doc) : { matched: false, score: 0 };
+                    card.style.display = res.matched ? '' : 'none';
+                    if (res.matched) {
+                        visibleCount += 1;
+                        ranked.push({ card, score: res.score });
+                    }
+                }
+                if (trimmedQuery) {
+                    ranked.sort((a, b) => b.score - a.score);
+                    const parent = imageCards[0]?.parentElement;
+                    if (parent) {
+                        for (const item of ranked) parent.appendChild(item.card);
+                    }
+                }
+            }
+
+            // Never clobber an input while the user is actively typing in it.
+            if (queryInput && document.activeElement !== queryInput && queryInput.value !== queryText) {
+                queryInput.value = queryText;
+            }
+            if (navSearchInput && document.activeElement !== navSearchInput && navSearchInput.value !== queryText) {
+                navSearchInput.value = queryText;
+            }
+            if (categorySelect) categorySelect.value = activeCategory;
+            if (folderSelect) folderSelect.value = activeFolder;
+            if (softwareSelect) softwareSelect.value = activeSoftware;
+
+            const hasAnyFilter = Boolean(
+                trimmedQuery || activeCategory || activeFolder || activeSoftware || activeTags.length > 0,
+            );
+            if (clearAllBtn) clearAllBtn.hidden = !hasAnyFilter;
+
+            if (status) {
+                            const label = mode === 'images' ? 'image(s)' : 'project(s)';
+                            const parts = [];
+                            if (trimmedQuery) parts.push(`"${trimmedQuery}"`);
+                            if (activeCategory) parts.push(`category: ${activeCategory}`);
+                            if (activeFolder) parts.push(`folder: ${activeFolder}`);
+                            if (activeSoftware) parts.push(`software: ${activeSoftware}`);
+                            if (activeTags.length > 0) parts.push(`tags: ${activeTags.join(', ')}`);
+
+                            status.textContent =
+                                parts.length > 0
+                                    ? `${visibleCount} ${label} matching ${parts.join(' + ')}`
+                                    : `${visibleCount} ${label} total`;
+                        }
+        };
 
         const openImageModal = (idx, triggerEl) => {
             const item = allImages[idx];
@@ -219,168 +604,131 @@ const contactHref = withBase('/contact');
 
             modalImg.src = item.src;
             modalImg.alt = item.alt || item.projectTitle;
-            modalImg.classList.toggle("pixel-art", Boolean(item.isPixelArt));
+            modalImg.classList.toggle('pixel-art', Boolean(item.isPixelArt));
 
             modalPath.textContent = item.pathLabel || item.projectTitle;
-            modalDate.textContent = item.projectDate || "";
+            modalDate.textContent = item.projectDate || '';
             modalDate.hidden = !modalDate.textContent;
 
             modalTitle.textContent = item.projectTitle;
-            modalDesc.textContent = item.projectSummary || item.alt || "";
-            modalDesc.hidden = !modalDesc.textContent;
 
             const software = Array.isArray(item.projectSoftware) ? item.projectSoftware : [];
             modalSoftwareWrap.hidden = software.length === 0;
-            modalSoftware.textContent = software.join(", ");
+            modalSoftware.textContent = software.join(', ');
 
             const tags = Array.isArray(item.tags) ? item.tags : [];
             modalTagsWrap.hidden = tags.length === 0;
             modalTags.textContent = tags
-                .map((t) => `#${String(t).replace(/^#+/, "")}`)
-                .join(" ");
+                .map((t) => `#${String(t).replace(/^#+/, '')}`)
+                .join(' ');
 
-            const fallbackDesc = item.alt ? `<p>${escapeHtml(item.alt)}</p>` : "";
+            const fallbackDesc = item.alt ? `<p>${escapeHtml(item.alt)}</p>` : '';
             modalDesc.innerHTML = item.projectSummaryHtml || fallbackDesc;
             modalDesc.hidden = !modalDesc.innerHTML;
 
             modalProjectLink.href = `${baseUrl}${item.projectSlug}`;
 
             modal.hidden = false;
-            document.body.style.overflow = "hidden";
+            document.body.style.overflow = 'hidden';
             modalClose?.focus();
         };
 
         const escapeHtml = (str) =>
-            String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
 
         const closeImageModal = () => {
             if (!modal || modal.hidden) return;
             modal.hidden = true;
-            document.body.style.overflow = "";
-            if (modalImg) modalImg.src = "";
-            if (lastTrigger && typeof lastTrigger.focus === "function") {
+            document.body.style.overflow = '';
+            if (modalImg) modalImg.src = '';
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
                 lastTrigger.focus();
             }
             lastTrigger = null;
         };
 
-        const syncUrl = () => {
-            const url = new URL(window.location.href);
-            url.searchParams.delete("q");
-            url.searchParams.set("mode", mode);
-            if (activeTags.length > 0) {
-                url.searchParams.set("tags", activeTags.join(","));
-            } else {
-                url.searchParams.delete("tags");
-            }
-            window.history.replaceState({}, "", url.toString());
-            if (searchInput) searchInput.value = activeTags.join(", ");
-        };
-
-        const render = () => {
-            for (const grid of grids) {
-                const isCurrent = grid.dataset.results === mode;
-                grid.hidden = !isCurrent;
-            }
-
-            for (const btn of modeButtons) {
-                btn.classList.toggle("is-active", btn.dataset.mode === mode);
-            }
-
-            const activeGrid = document.querySelector(`[data-results="${mode}"]`);
-            const cards = Array.from(activeGrid?.querySelectorAll("[data-tags]") ?? []);
-            let visibleCount = 0;
-
-            for (const card of cards) {
-                const itemTags = (card.dataset.tags ?? "")
-                    .split(",")
-                    .map((t) => t.trim().toLowerCase());
-                const matches = activeTags.every((tag) => itemTags.includes(tag));
-                card.style.display = matches ? "" : "none";
-                if (matches) visibleCount += 1;
-            }
-
-            if (status) {
-                const label = mode === "images" ? "image(s)" : "project(s)";
-                status.textContent =
-                    activeTags.length > 0
-                        ? `${visibleCount} ${label} matching: ${activeTags.join(", ")}`
-                        : `${visibleCount} ${label} total`;
-            }
-
-            for (const cb of tagCheckboxes) {
-                const tag = (cb.dataset.tag ?? "").toLowerCase();
-                cb.checked = activeTags.includes(tag);
-            }
-
-            if (dropdownSummary) {
-                dropdownSummary.textContent =
-                    activeTags.length > 0
-                        ? `${activeTags.length} selected (${activeTags.join(", ")})`
-                        : "Select tags...";
-            }
-
-            if (clearBtn) {
-                clearBtn.hidden = activeTags.length === 0;
-            }
-        };
-
-        for (const btn of modeButtons) {
-            btn.addEventListener("click", () => {
-                mode = btn.dataset.mode === "images" ? "images" : "projects";
-                syncUrl();
-                render();
-            });
-        }
-
-        for (const cb of tagCheckboxes) {
-            cb.addEventListener("change", () => {
-                const tag = (cb.dataset.tag ?? "").toLowerCase();
-                activeTags = cb.checked
-                    ? Array.from(new Set([...activeTags, tag]))
-                    : activeTags.filter((t) => t !== tag);
-                syncUrl();
-                render();
-            });
-        }
-
-        clearBtn?.addEventListener("click", () => {
-            activeTags = [];
+        searchForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            queryText = queryInput?.value ?? '';
             syncUrl();
             render();
         });
 
-        for (const card of document.querySelectorAll(".masonry-card[data-image-index]")) {
-            card.addEventListener("click", () => {
+        queryInput?.addEventListener('input', () => {
+            queryText = queryInput.value;
+            render();
+        });
+
+        queryInput?.addEventListener('change', () => {
+            queryText = queryInput.value;
+            syncUrl();
+            render();
+        });
+
+        categorySelect?.addEventListener('change', () => {
+            activeCategory = categorySelect.value.toLowerCase();
+            populateFolderOptions();
+            syncUrl();
+            render();
+        });
+
+        folderSelect?.addEventListener('change', () => {
+            activeFolder = folderSelect.value.toLowerCase();
+            syncUrl();
+            render();
+        });
+
+        softwareSelect?.addEventListener('change', () => {
+            activeSoftware = softwareSelect.value.toLowerCase();
+            syncUrl();
+            render();
+        });
+
+        for (const btn of modeButtons) {
+            btn.addEventListener('click', () => {
+                mode = btn.dataset.mode === 'images' ? 'images' : 'projects';
+                syncUrl();
+                render();
+            });
+        }
+
+        clearAllBtn?.addEventListener('click', () => {
+            queryText = '';
+            if (queryInput) queryInput.value = '';
+            activeCategory = '';
+            activeFolder = '';
+            activeSoftware = '';
+            activeTags = [];
+            populateFolderOptions();
+            syncUrl();
+            render();
+        });
+
+        for (const card of document.querySelectorAll('.masonry-card[data-image-index]')) {
+            card.addEventListener('click', () => {
                 const idx = Number(card.dataset.imageIndex);
                 if (!Number.isNaN(idx)) openImageModal(idx, card);
             });
         }
 
-        modalClose?.addEventListener("click", closeImageModal);
-        modal?.addEventListener("click", (event) => {
-            if (event.target.closest("[data-modal-close]")) {
+        modalClose?.addEventListener('click', closeImageModal);
+        modal?.addEventListener('click', (event) => {
+            if (event.target.closest('[data-modal-close]')) {
                 closeImageModal();
             }
         });
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
                 closeImageModal();
             }
         });
 
-        document.addEventListener("click", (event) => {
-            if (dropdown?.open && !dropdown.contains(event.target)) {
-                dropdown.open = false;
-            }
-        });
-
-        if (searchInput && rawTags) searchInput.value = rawTags;
+        populateFolderOptions();
         render();
     </script>
 </Layout>
@@ -398,11 +746,34 @@ const contactHref = withBase('/contact');
         text-transform: uppercase;
     }
 
-    .controls-bar {
+    .search-bar {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem 1.5rem;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+    }
+
+    .search-bar input[type="search"] {
+        flex: 1 1 280px;
+        min-width: 0;
+        padding: 0.62rem 0.9rem;
+        border: 1.75px solid var(--color-accent);
+        border-radius: 999px;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: 0.98rem;
+    }
+
+    .search-bar input[type="search"]:focus {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .controls-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
         margin-bottom: 1rem;
     }
 
@@ -412,86 +783,46 @@ const contactHref = withBase('/contact');
         gap: 0.55rem;
     }
 
-    .filter-dropdown {
+    .facets-bar {
         display: flex;
-        align-items: center;
-        gap: 0.6rem;
         flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.15rem;
     }
 
-    .filter-dropdown__label {
-        font-weight: 600;
-        color: var(--color-text);
-    }
-
-    .dropdown {
-        position: relative;
-    }
-
-    .dropdown__trigger {
-        list-style: none;
-        cursor: pointer;
-        user-select: none;
+    .facet-select {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        max-width: 280px;
+        gap: 0.45rem;
     }
 
-    .dropdown__trigger::-webkit-details-marker {
-        display: none;
-    }
-
-    .dropdown__trigger::after {
-        content: "▾";
-        font-size: 0.85em;
-    }
-
-    .dropdown[open] .dropdown__trigger::after {
-        content: "▴";
-    }
-
-    #dropdown-summary {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .dropdown__menu {
-        position: absolute;
-        top: calc(100% + 0.45rem);
-        left: 0;
-        z-index: 20;
-        min-width: 220px;
-        max-height: 280px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        padding: 0.6rem;
+    .facet-select select {
+        padding: 0.45rem 0.7rem;
+        border: 1.5px solid var(--color-accent);
+        border-radius: 999px;
         background-color: var(--color-bg);
-        border: 1.5px solid var(--color-surface);
-        border-radius: 10px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        color: var(--color-text);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        cursor: pointer;
     }
 
-    .dropdown__option {
-        display: flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.4rem 0.55rem;
-        border-radius: 6px;
-        cursor: pointer;
+    .facet-label {
+        font-weight: 600;
+        color: var(--color-text);
         font-size: 0.92rem;
     }
 
-    .dropdown__option:hover {
-        background-color: var(--color-surface);
-    }
-
-    .dropdown__option input[type="checkbox"] {
-        accent-color: var(--color-accent);
-        cursor: pointer;
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 
     .results-grid {
@@ -547,7 +878,6 @@ const contactHref = withBase('/contact');
         font-size: 0.9rem;
     }
 
-    /* Native-aspect masonry wall for "Only Images" */
     .masonry-wall {
         columns: 1;
         column-gap: 1.25rem;
@@ -606,7 +936,6 @@ const contactHref = withBase('/contact');
         opacity: 0.82;
     }
 
-    /* Warm cream/orange two-column popup modal */
     .image-modal {
         position: fixed;
         inset: 0;

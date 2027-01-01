@@ -1,0 +1,88 @@
+{
+  "slug": "sticker-design",
+  "title": "Sticker Design",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "stickers_cover.webp",
+  "software": [
+    "Adobe Photoshop",
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "bakudeku_stickersheet.webp",
+      "alt": "A whimsical digital art collection featuring chibi versions of Bakugo and Deku in various cute scenarios and costumes, set against a soft yellow, sparkly background. In the top left, Bakugo with bat wings teases, \"Nice dress, nerd.\" At the bottom right, Deku in an angel outfit replies, \"I-It's not a dress... it's a robe.\" Other scenes depict them as toddlers playing with flowers, getting bandaged, and playfully chasing each other, creating a lighthearted, affectionate mood.",
+      "tags": [
+        "anime",
+        "bakudeku",
+        "boku-no-hero-academia",
+        "chibi",
+        "couple",
+        "fanart",
+        "katsuki-bakugo",
+        "my-hero-academia",
+        "ship",
+        "todoroki-deku",
+        "yaoi"
+      ],
+      "caption": "BakuDeku sticker sheet"
+    },
+    {
+      "file": "1.webp",
+      "alt": "Five illustrated stickers of the main characters from Avatar: The Last Airbender are arranged against a solid black background. In the top row, Toph Beifong looks forward with a confident smirk, while Katara gasps in surprise with her hands near her face. In the middle row, Sokka grins proudly with one thumb pointing to his chest, and Aang smiles warmly with closed, happy eyes. At the bottom, Zuko has a gentle, slight smile, showing the scar over his left eye.",
+      "tags": [
+        "aang",
+        "atla",
+        "avatar",
+        "avatar-the-last-airbender",
+        "bust-up",
+        "cute",
+        "headshot",
+        "katara",
+        "smile",
+        "sokka",
+        "sticker",
+        "toph-beifong",
+        "zuko"
+      ],
+      "caption": "Avatar: The Last Airbender individual sticker designs"
+    },
+    {
+      "file": "2.webp",
+      "alt": "A collection of three illustrated stickers arranged on a black background. The top left sticker is star-shaped with an orange and white polka dot background, featuring a person with short brown and pink hair resting their chin in their hand with a soft smile. The bottom left sticker depicts a stylized chibi character resembling an Inkling from Splatoon, with dark hair, glowing eyes, and pointed ears, looking agitated while dropping candies. The bottom right sticker is heart-shaped, showing a blond person in a red hood looking startled as a red-haired creature with cat ears playfully tugs the hood.",
+      "tags": [
+        "akuroku",
+        "axel",
+        "chibi",
+        "fanart",
+        "kingdom-hearts",
+        "mamoru-chiba",
+        "oc",
+        "roxas",
+        "sailor-moon"
+      ],
+      "caption": "Some misc. stickers for OCs, Kingdom Hearts and Sailor Moon characters"
+    },
+    {
+      "file": "3.webp",
+      "alt": "Two square stickers are displayed side by side against a black background. The left sticker shows two chibi anime boys from My Hero Academia, Bakugo and Deku, sitting closely together on a bench, looking bashful and blushing. The right sticker features a cartoon doctor holding a bonesaw with text that reads \"I'M BETTIN' I CAN CUT THAT TIME IN HALF\", surrounded by floating bones against a light blue background.",
+      "tags": [
+        "atlantis",
+        "bakudeku",
+        "boku-no-hero-academia",
+        "doc",
+        "my-hero-academia",
+        "sticker"
+      ],
+      "caption": "Square stickers for Doc from Atlantis, and BakuDeku"
+    }
+  ],
+  "date": "",
+  "summary": "Sticker designs I've done for various projects, mostly fanzines :D"
+}

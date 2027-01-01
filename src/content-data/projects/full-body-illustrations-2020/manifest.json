@@ -1,0 +1,47 @@
+{
+  "slug": "full-body-illustrations-2020",
+  "title": "Soriku Illustrations",
+  "categorySlug": "illustration",
+  "folderSlug": "character",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "character"
+    }
+  ],
+  "cover": "bustup2020_cover.webp",
+  "date": "2020",
+  "software": [
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "bustup_2020_1.webp",
+      "alt": "Digital anime art depicts a young man with spiky brown hair and blue eyes resting his head on a soft, white pillow. He has a slight blush on his cheeks and a soft, vulnerable expression, wearing a reddish long-sleeved shirt. Warm lighting illuminates the scene, and the text 'MY PRINCE' appears at the bottom left with 'Nox 2020' signed in the upper right.",
+      "tags": [
+        "boy",
+        "couple",
+        "fanart",
+        "kingdom-hearts",
+        "man",
+        "romance",
+        "ship"
+      ],
+      "caption": "Riku's POV"
+    },
+    {
+      "file": "bustup_2020_2.webp",
+      "alt": "Digital illustration of a white-haired anime-style man lying on fluffy pillows, smiling softly with green eyes. Sunlight streams over him in a dimly lit bedroom, creating a warm, tender atmosphere. Text in the upper left corner reads MY PRINCE, and the artist signature Nox 2020 appears in the lower right.",
+      "tags": [
+        "boy",
+        "fanart",
+        "kingdom-hearts",
+        "man",
+        "romance",
+        "ship"
+      ],
+      "caption": "Sora's POV"
+    }
+  ],
+  "summary": "Illustrations of Sora and Riku inspired by a fic I read (. ❛ ᴗ ❛.)"
+}

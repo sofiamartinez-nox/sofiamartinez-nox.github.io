@@ -1,0 +1,43 @@
+{
+  "slug": "fanzine-illustrations",
+  "title": "Fanzine Illustrations",
+  "categorySlug": "illustration",
+  "folderSlug": "key-art",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "key-art"
+    }
+  ],
+  "cover": "fanzineillus_cover.webp",
+  "date": "2020 - 2022",
+  "software": [],
+  "images": [
+    {
+      "file": "keyart_2020_1.webp",
+      "alt": "An illustrated woman with brown hair styled in a bun wears a dark kimono while gently stirring a steaming pot with a long stick. She has a serene, slight smile, and is seated outdoors with a blossoming cherry tree in full pink bloom visible in the upper left. A purple container, a whisk, and small cups sit on the dark table in front of her against a soft, hazy blue and white sky backdrop.",
+      "tags": [
+        "anime",
+        "boku-no-hero-academia",
+        "girl",
+        "momo",
+        "my-hero-academia",
+        "tea"
+      ],
+      "caption": "Tea scene with Momo from MHA"
+    },
+    {
+      "file": "keyart_2022.webp",
+      "alt": "A digital illustration of a young man with purple hair standing on a building rooftop at dusk, overlooking a sprawling cityscape under a vibrant pink and purple sunset sky. The character is looking down thoughtfully while holding a dark-colored mask, with a long white scarf blowing in the wind. A flock of dark birds flies in the foreground and distance, enhancing the contemplative and serene mood of the scene.",
+      "tags": [
+        "anime",
+        "background",
+        "boku-no-hero-academia",
+        "man",
+        "my-hero-academia"
+      ],
+      "caption": "Shinso looking out to the city and ready for action"
+    }
+  ],
+  "summary": "Key art illustrations done for fanzines in between 2020 and 2022"
+}

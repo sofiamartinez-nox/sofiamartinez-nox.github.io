@@ -1,0 +1,51 @@
+{
+  "slug": "feed-everyone-illustration",
+  "title": "Feed Everyone - Background Illustration",
+  "categorySlug": "illustration",
+  "folderSlug": "background",
+  "placements": [
+    {
+      "categorySlug": "illustration",
+      "folderSlug": "background"
+    }
+  ],
+  "cover": "feedeveryone_backgroundilus.webp",
+  "date": "March - October 2025",
+  "software": [
+    "Aseprite",
+    "Clip Studio Paint"
+  ],
+  "images": [
+    {
+      "file": "feedeveryone_bg_1.webp",
+      "alt": "",
+      "tags": [],
+      "fullWidth": true
+    },
+    {
+      "file": "feedeveryone_bg_2.webp",
+      "alt": "",
+      "tags": [],
+      "fullWidth": true
+    },
+    {
+      "file": "feedeveryone_bg_3.webp",
+      "alt": "",
+      "tags": [],
+      "fullWidth": true
+    },
+    {
+      "file": "feedeveryone_bg_4.webp",
+      "alt": "",
+      "tags": [],
+      "fullWidth": true
+    },
+    {
+      "file": "feedeveryone_bg_5.webp",
+      "alt": "",
+      "tags": [],
+      "fullWidth": true
+    }
+  ],
+  "summary": ""
+}
